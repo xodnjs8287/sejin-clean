@@ -87,8 +87,9 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 .nav ul { display: flex; gap: 4px; }
 .nav ul a { display: block; padding: 10px 14px; border-radius: 10px; font-size: 15px; color: var(--color-body); transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
 .nav ul a:hover { background: var(--color-panel); color: var(--color-ink); }
-.nav-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 14px; background: var(--color-fill); color: var(--color-white); font-size: 15px; font-weight: 700; transition: transform 160ms var(--ease-out); }
-.nav-cta svg { width: 16px; height: 16px; }
+.nav-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 14px; background: var(--color-panel); color: var(--color-ink); font-size: 15px; font-weight: 700; transition: transform 160ms var(--ease-out); }
+.nav-cta svg { width: 16px; height: 16px; color: var(--color-accent); }
+.nav-cta:hover { background: var(--color-panel-2); }
 .nav-end { display: flex; align-items: center; gap: 8px; }
 .nav ul a[aria-current="true"] { color: var(--color-ink); font-weight: 700; }
 .menu-btn { display: none; width: 44px; height: 44px; border: 0; border-radius: 14px; background: var(--color-panel); cursor: pointer; place-content: center; gap: 6px; padding: 0; }
@@ -122,6 +123,7 @@ section { padding-block: var(--section) 0; }
 @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
 .hero-side .lead { margin-bottom: 24px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions .short { display: none; }
 .hero-note { margin-top: 16px; font-size: 15px; color: var(--color-muted); }
 .hero-note a { color: var(--color-ink-2); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding-block: 12px; margin-block: -12px; }
 
@@ -196,17 +198,15 @@ section { padding-block: var(--section) 0; }
 .vows p { font-size: 17px; color: var(--color-body); }
 
 /* price */
-.price { margin: 64px auto 0; max-width: 960px; border-radius: var(--r-xl); background: var(--color-panel); padding: 16px 40px; }
+.price-box { margin: 48px auto 0; max-width: 960px; border-radius: var(--r-xl); background: var(--color-panel); padding: 16px 40px 32px; }
 .price-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; align-items: center; padding: 28px 0; border-top: 1px solid var(--color-line); }
 .price-row:first-child { border-top: 0; }
 .price-row b { font-size: 22px; color: var(--color-ink); }
 .price-row span { color: var(--color-body); }
-.price-ask { margin: 16px auto 0; max-width: 960px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 40px; border-radius: var(--r-l); border: 1px solid var(--color-line); }
+.price-ask { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 8px; padding: 24px 28px; border-radius: var(--r-l); background: var(--color-white); }
 .price-ask p { color: var(--color-body); }
 .price-ask p b { display: block; color: var(--color-ink); font-size: 20px; margin-bottom: 4px; }
 .price-ask-actions { display: flex; gap: 8px; flex-shrink: 0; }
-.price-notes { margin: 24px auto 0; max-width: 960px; display: grid; gap: 8px; padding-inline: 40px; color: var(--color-body); font-size: 16px; }
-.price-notes b { color: var(--color-ink-2); margin-right: 8px; }
 
 /* cases */
 .cards { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -291,7 +291,7 @@ section { padding-block: var(--section) 0; }
 .js .who-stage.on .chip-c { transition-delay: 650ms; }
 
 /* places flow sideways */
-.flow { margin-top: 88px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.flow { margin-top: 120px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .flow-track { display: flex; width: max-content; animation: flow 40s linear infinite; }
 .flow:hover .flow-track { animation-play-state: paused; }
 .flow ul { display: flex; gap: 12px; padding-right: 12px; }
@@ -323,7 +323,7 @@ section { padding-block: var(--section) 0; }
 
 /* statement: words fill in as it scrolls through */
 .say { padding-block: 40px 0; }
-.say-text { max-width: 820px; margin-inline: auto; font-size: 32px; line-height: 1.5; font-weight: 700; letter-spacing: -0.025em; color: var(--color-ink); word-break: keep-all; text-wrap: balance; }
+.say-text { max-width: 860px; margin-inline: auto; text-align: center; font-size: 32px; line-height: 1.5; font-weight: 700; letter-spacing: -0.025em; color: var(--color-ink); word-break: keep-all; text-wrap: balance; }
 .js .say-text .w { color: oklch(88% 0.006 250); transition: color 260ms var(--ease-out); }
 .js .say-text .w.lit { color: var(--color-ink); }
 
@@ -353,11 +353,11 @@ section { padding-block: var(--section) 0; }
 .js .vows li.up:nth-child(4)::before { transition-delay: 120ms; }
 .js .vows li.up:nth-child(4).on b { transition-delay: 370ms; } .js .vows li.up:nth-child(4).on p { transition-delay: 460ms; }
 /* price: rows come in one after another */
-.js .price.up .price-row { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
-.js .price.up.on .price-row { opacity: 1; transform: none; }
-.js .price.up.on .price-row:nth-child(2) { transition-delay: 90ms; }
-.js .price.up.on .price-row:nth-child(3) { transition-delay: 180ms; }
-.js .price.up.on .price-row:nth-child(4) { transition-delay: 270ms; }
+.js .price-box.up .price-row { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+.js .price-box.up.on .price-row { opacity: 1; transform: none; }
+.js .price-box.up.on .price-row:nth-child(2) { transition-delay: 90ms; }
+.js .price-box.up.on .price-row:nth-child(3) { transition-delay: 180ms; }
+.js .price-box.up.on .price-row:nth-child(4) { transition-delay: 270ms; }
 /* photos open from the bottom like a blind going up, cards follow each other */
 .js .card.up:nth-child(2) { transition-delay: 120ms; } .js .card.up:nth-child(3) { transition-delay: 240ms; }
 .js .card.up .thumb, .js .who-stage.up .who-photo { clip-path: inset(100% 0 0 0 round var(--r-l)); transition: clip-path 1000ms var(--ease-out); }
@@ -412,11 +412,15 @@ section { padding-block: var(--section) 0; }
   .steps { gap: 64px; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .price-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .price-ask { flex-direction: column; align-items: stretch; padding: 24px 20px; }
+  .price-ask { flex-direction: column; align-items: stretch; padding: 20px; }
   .price-ask-actions { flex-direction: column; }
 }
 
 @media (max-width: 640px) {
+  .hero .actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero .actions .btn { padding: 0 12px; }
+  .hero .actions .btn-soft span.full { display: none; }
+  .hero .actions .btn-soft span.short { display: inline; }
   .say { padding-block: 24px 0; }
   .say-text { font-size: 22px; line-height: 1.55; }
   .steps { padding-left: 32px; }
@@ -451,9 +455,8 @@ section { padding-block: var(--section) 0; }
   .vows { grid-template-columns: minmax(0, 1fr); }
   .vows { gap: 32px; }
   .vows li { padding-top: 20px; }
-  .price { padding: 8px 24px; border-radius: var(--r-l); }
+  .price-box { padding: 8px 20px 20px; border-radius: var(--r-l); }
   .price-row { padding: 24px 0; }
-  .price-notes { padding-inline: 24px; }
   .center { text-align: left; }
   .center .lead { margin-left: 0; }
   .reach { padding: 24px 20px 8px; }
@@ -529,10 +532,10 @@ section { padding-block: var(--section) 0; }
           <h1><span class="rv" style="--i:0"><span>건물 전체 냉난방기,</span></span><span class="rv" style="--i:1"><span><em class="accent">속까지</em> 분해해서 닦습니다</span></span></h1>
         </div>
         <div class="hero-side">
-          <p class="lead">냉난방기 분해 세척과 유지보수를 합니다. 학교, 관공서, 병원, 빌딩, 상가의 시스템 에어컨을 전국 어디든 찾아갑니다.</p>
+          <p class="lead">냉난방기 분해 세척과 유지보수를 합니다. 학교, 관공서, 병원, 빌딩, 상가처럼 시스템 에어컨이 많은 곳이라면 전국 어디든 찾아갑니다.</p>
           <div class="actions">
             <a class="btn btn-fill" href="#contact"><svg aria-hidden="true"><use href="#i-doc"/></svg>견적 요청하기</a>
-            <a class="btn btn-soft num" href="tel:0516231113"><svg aria-hidden="true"><use href="#i-phone"/></svg>051-623-1113</a>
+            <a class="btn btn-soft num" href="tel:0516231113" aria-label="051-623-1113 전화 걸기"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="full">051-623-1113</span><span class="short">전화하기</span></a>
           </div>
           <p class="hero-note">담당자 휴대폰 <a class="num" href="tel:01056999063">010-5699-9063</a></p>
         </div>
@@ -562,9 +565,9 @@ section { padding-block: var(--section) 0; }
         <div class="chips" aria-hidden="true">
           <div class="chip chip-dark chip-a"><small>출장 지역</small><b>전국 어디든</b></div>
           <div class="chip chip-light chip-b"><small>기종</small><b>천장형, 스탠드, 벽걸이</b></div>
-          <div class="chip chip-dark chip-c"><small>작업 보고</small><b>대수별 전후 사진</b></div>
+          <div class="chip chip-dark chip-c"><small>작업 보고</small><b>기기별 전후 사진</b></div>
         </div>
-        <p class="who-line">전국 출장, 천장형 스탠드 벽걸이, 대수별 전후 사진</p>
+        <p class="who-line">전국 출장, 천장형 스탠드 벽걸이, 기기별 전후 사진</p>
       </div>
     </div>
     <div class="flow up">
@@ -579,11 +582,10 @@ section { padding-block: var(--section) 0; }
     <div class="wrap center">
       <h2 class="up">시설 담당자분들이<br>자주 물어보시는 것</h2>
       <div class="talk up">
-        <div class="talk-row"><p class="bubble q">냄새 난다고 민원이 계속 들어와요</p><p class="bubble a">필터가 아니라 <b>송풍팬과 드레인판</b>의 곰팡이가 원인인 경우가 대부분입니다. 분해해야 없어집니다.</p></div>
+        <div class="talk-row"><p class="bubble q">냄새 난다고 민원이 계속 들어와요</p><p class="bubble a">필터보다 안쪽 <b>송풍팬, 열교환기, 드레인판</b>에 낀 곰팡이가 원인인 경우가 많습니다. 떼어내서 닦아야 냄새가 빠집니다.</p></div>
         <div class="talk-row"><p class="bubble q">운영 중에는 작업하기 어려운데요</p><p class="bubble a">수업, 진료, 영업 시간을 피해 <b>일정을 맞춰</b> 들어갑니다.</p></div>
-        <div class="talk-row"><p class="bubble q">필터만 청소하면 되는 거 아닌가요?</p><p class="bubble a">필터는 겉면입니다. <b>송풍팬, 열교환기, 드레인판</b>까지 떼어내 닦아야 냄새와 곰팡이가 빠집니다.</p></div>
-        <div class="talk-row"><p class="bubble q">부산이 아닌데도 와 주시나요?</p><p class="bubble a">네. <b>전국 어디든</b> 갑니다. 지역에 따라 붙는 출장비는 견적 때 같이 말씀드립니다.</p></div>
-        <div class="talk-row"><p class="bubble q">대수가 많아서 견적이 얼마나 나올지 모르겠어요</p><p class="bubble a">기종과 대수만 알려 주시면 <b>대수별로 나눈 견적</b>을 먼저 드립니다.</p></div>
+        <div class="talk-row"><p class="bubble q">저희 지역까지도 와 주시나요?</p><p class="bubble a">네. <b>전국 어디든</b> 갑니다. 지역에 따라 붙는 출장비는 견적 때 같이 말씀드립니다.</p></div>
+        <div class="talk-row"><p class="bubble q">대수가 많아서 견적이 얼마나 나올지 모르겠어요</p><p class="bubble a">기종과 대수만 알려 주시면 <b>기기별로 나눈 견적서</b>를 먼저 보내 드립니다.</p></div>
       </div>
     </div>
   </section>
@@ -592,7 +594,7 @@ section { padding-block: var(--section) 0; }
     <div class="wrap split">
       <div class="split-head up">
         <h2>견적부터 보고까지<br>이렇게 진행합니다</h2>
-        <p class="lead">처음 연락부터 작업이 끝난 뒤 사진 보고까지 같은 사람이 맡습니다.</p>
+        <p class="lead">처음 연락부터 작업 후 사진 보고까지 한 팀이 맡습니다.</p>
       </div>
       <ol class="steps"><span class="steps-bar" aria-hidden="true"></span>
         <li class="step up">
@@ -638,7 +640,7 @@ section { padding-block: var(--section) 0; }
         </li>
         <li class="step up">
           <h3>켜 보고, 사진으로 보고드립니다</h3>
-          <p>조립 후 바람과 온도, 소리를 확인하고 대수마다 세척 전후 사진을 정리해 드립니다.</p>
+          <p>조립 후 바람과 온도, 소리를 확인하고 기기마다 세척 전후 사진을 정리해 드립니다.</p>
           <div class="pane" aria-hidden="true">
             <div class="mock">
               <p class="mock-title">작업 보고 예시</p>
@@ -656,9 +658,9 @@ section { padding-block: var(--section) 0; }
     <div class="wrap">
       <h2 class="center up">맡기시기 전에 알아 두실 것</h2>
       <ul class="vows">
-        <li class="up"><b>제출용 견적서를 드립니다</b><p>대수와 기종별로 나눈 견적서를 기관, 업체 양식에 맞춰 드립니다.</p></li>
-        <li class="up"><b>대수별로 사진을 남깁니다</b><p>어느 기기를 어떻게 닦았는지 담당자분이 확인하실 수 있게 정리합니다.</p></li>
-        <li class="up"><b>정기 관리도 맡습니다</b><p>한 번 세척으로 끝내지 않고 철마다 점검과 세척 일정을 잡아 드립니다.</p></li>
+        <li class="up"><b>제출용 견적서를 드립니다</b><p>기종과 수량별로 나눈 견적서를 기관, 업체 양식에 맞춰 드립니다.</p></li>
+        <li class="up"><b>기기마다 사진을 남깁니다</b><p>어느 기기를 어떻게 닦았는지 담당자분이 확인하실 수 있게 정리합니다.</p></li>
+        <li class="up"><b>정기 관리도 맡습니다</b><p>철마다 점검과 세척 일정을 잡아 드립니다. 작동 상태와 냄새, 물 샘 원인도 같이 봅니다.</p></li>
         <li class="up"><b><span class="ph">○개월</span> 안에 다시 봐 드립니다</b><p>같은 증상이 다시 생기면 연락 주세요.</p></li>
       </ul>
     </div>
@@ -667,24 +669,23 @@ section { padding-block: var(--section) 0; }
   <section id="price">
     <div class="wrap">
       <div class="center">
-        <h2 class="up">기종별 분해 범위와<br>비용 안내</h2>
-        <p class="lead up">비용은 대수, 기종, 현장 환경에 따라 달라서 정해진 가격표가 없습니다. 현장 사진이나 목록을 보내 주시면 확인하고 견적을 드립니다.</p>
+        <h2 class="up">기종별 분해 범위와 비용 안내</h2>
+        <p class="lead up">비용은 대수, 기종, 설치된 현장에 따라 달라져서 정해 둔 가격표가 없습니다.</p>
       </div>
-      <div class="price up" role="table" aria-label="기종별 분해 범위">
+      <div class="price-box up">
+      <div class="price" role="table" aria-label="기종별 분해 범위">
         <div class="price-row" role="row"><b role="rowheader">천장형</b><span role="cell">시스템 에어컨 1way, 2way, 4way, 원형</span></div>
         <div class="price-row" role="row"><b role="rowheader">스탠드</b><span role="cell">전면 패널, 필터, 송풍팬, 열교환기</span></div>
         <div class="price-row" role="row"><b role="rowheader">벽걸이</b><span role="cell">전면 패널부터 송풍팬까지 완전 분해</span></div>
         <div class="price-row" role="row"><b role="rowheader">2in1</b><span role="cell">스탠드와 벽걸이 한 세트</span></div>
       </div>
-      <div class="price-ask up">
-        <p><b>비용 문의</b>대수와 지역을 알려 주시면 출장비까지 포함해 견적을 드립니다.</p>
+      <div class="price-ask">
+        <p><b>비용 문의</b>현장 사진이나 기기 목록을 보내 주시면 출장비까지 넣은 금액으로 알려 드립니다.</p>
         <div class="price-ask-actions">
           <a class="btn btn-fill" href="#quote"><svg aria-hidden="true"><use href="#i-doc"/></svg>견적 요청하기</a>
           <a class="btn btn-soft num" href="tel:0516231113"><svg aria-hidden="true"><use href="#i-phone"/></svg>051-623-1113</a>
         </div>
       </div>
-      <div class="price-notes">
-        <p><b>정기 관리</b>세척 말고도 작동 점검, 냄새와 물 샘 원인 확인, 정기 관리 계약을 상담합니다.</p>
       </div>
     </div>
   </section>
@@ -738,7 +739,7 @@ section { padding-block: var(--section) 0; }
           <p class="status" role="status" aria-live="polite"></p>
           <div class="done" hidden>
             <span class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
-            <div><strong>아직 연결되지 않은 양식입니다</strong><p>목업이라 실제로 전송되지는 않습니다. 실제 사이트에서는 여기서 견적 요청이 접수됩니다.</p></div>
+            <div><strong>메일 앱에서 보내기를 눌러 주세요</strong><p>적어 주신 내용이 담긴 메일이 열립니다. 메일이 열리지 않으면 051-623-1113으로 전화 주세요.</p></div>
           </div>
         </form>
       </div>
@@ -929,6 +930,9 @@ section { padding-block: var(--section) 0; }
     const tel = form.elements.tel;
     if (!/^[0-9\-\s]{9,}$/.test(tel.value.trim())) { flag(tel, '연락받을 번호를 다시 확인해 주세요. 예: 010-1234-5678'); return; }
     status.textContent = '';
+    const v = (k) => (form.elements[k].value || '').trim();
+    const body = ['기관, 업체명: ' + v('org'), '담당자: ' + v('name'), '연락처: ' + v('tel'), '현장 지역: ' + v('area'), '주요 기종: ' + v('type'), '대략 대수: ' + v('qty'), '', v('msg')].join('\n');
+    location.href = 'mailto:sejin11137@naver.com?subject=' + encodeURIComponent('[견적 요청] ' + v('org')) + '&body=' + encodeURIComponent(body);
     const done = form.querySelector('.done');
     done.hidden = false; done.classList.remove('in'); void done.offsetWidth; done.classList.add('in');
   });
