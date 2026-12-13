@@ -29,7 +29,6 @@
   --color-white: oklch(100% 0 0);
   --color-accent-light: oklch(86% 0.05 250);
   --color-accent: oklch(34% 0.09 254);
-  --color-kakao: oklch(90% 0.17 100);
   --color-focus: oklch(55% 0.14 252);
 
   --font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -78,11 +77,10 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 .btn-fill:hover { background: var(--color-fill-hover); }
 .btn-soft { background: var(--color-panel-2); color: var(--color-ink); }
 .btn-soft:hover { background: oklch(90.5% 0.008 250); }
-.k-dot { color: var(--color-kakao); }
-.btn-soft .k-dot { color: oklch(40% 0.08 90); }
 
 /* nav */
-.nav { position: sticky; top: 0; z-index: 20; background: oklch(100% 0 0 / 0.97); box-shadow: 0 1px 0 oklch(92% 0.004 250 / 0.6); }
+.nav { position: sticky; top: 0; z-index: 20; background: oklch(100% 0 0 / 0.97); box-shadow: 0 1px 0 oklch(92% 0.004 250 / 0); transition: box-shadow 240ms var(--ease-out); }
+.nav.scrolled { box-shadow: 0 1px 0 oklch(92% 0.004 250 / 1); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
 .wordmark { display: block; }
 .wordmark svg { width: 104px; height: auto; }
@@ -199,11 +197,14 @@ section { padding-block: var(--section) 0; }
 
 /* price */
 .price { margin: 64px auto 0; max-width: 960px; border-radius: var(--r-xl); background: var(--color-panel); padding: 16px 40px; }
-.price-row { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 28px 0; border-top: 1px solid var(--color-line); }
+.price-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; align-items: center; padding: 28px 0; border-top: 1px solid var(--color-line); }
 .price-row:first-child { border-top: 0; }
 .price-row b { font-size: 22px; color: var(--color-ink); }
 .price-row span { color: var(--color-body); }
-.price-row .won { text-align: right; }
+.price-ask { margin: 16px auto 0; max-width: 960px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 40px; border-radius: var(--r-l); border: 1px solid var(--color-line); }
+.price-ask p { color: var(--color-body); }
+.price-ask p b { display: block; color: var(--color-ink); font-size: 20px; margin-bottom: 4px; }
+.price-ask-actions { display: flex; gap: 8px; flex-shrink: 0; }
 .price-notes { margin: 24px auto 0; max-width: 960px; display: grid; gap: 8px; padding-inline: 40px; color: var(--color-body); font-size: 16px; }
 .price-notes b { color: var(--color-ink-2); margin-right: 8px; }
 
@@ -218,18 +219,23 @@ section { padding-block: var(--section) 0; }
 /* contact */
 .contact { padding-bottom: var(--section); }
 .contact-grid { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
-.reach { position: sticky; top: 96px; padding: 40px; border-radius: var(--r-xl); background: var(--color-fill); color: var(--color-white); }
-.reach small { display: block; font-size: 15px; color: oklch(84% 0.035 252); }
-.reach .big { display: block; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0; }
-.reach .mob { display: inline-block; padding-block: 8px; font-size: 18px; color: var(--color-accent-light); font-weight: 600; }
-.reach .c-actions { margin-top: 24px; display: grid; gap: 12px; }
-.reach .btn-soft { background: oklch(41% 0.08 254); color: var(--color-white); }
-.reach .btn-soft:hover { background: oklch(45% 0.08 254); }
-.reach .btn-soft .k-dot { color: var(--color-kakao); }
-.info { margin-top: 32px; padding-top: 24px; border-top: 1px solid oklch(100% 0 0 / 0.16); display: grid; gap: 12px; font-size: 16px; }
-.info div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
-.info dt { color: oklch(84% 0.035 252); }
-.info a { display: inline-block; padding-block: 12px; margin-block: -12px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: oklch(100% 0 0 / 0.45); }
+.reach { position: sticky; top: 96px; padding: 32px 32px 16px; border-radius: var(--r-l); background: var(--color-white); border: 1px solid var(--color-line); }
+.reach-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 24px; }
+.reach-logo { width: 112px; height: auto; display: block; }
+.reach-name { font-size: 16px; font-weight: 700; color: var(--color-ink); }
+.reach-name span { font-weight: 500; color: var(--color-muted); margin-right: 4px; }
+.reach-list { list-style: none; margin: 0; padding: 0; }
+.reach-list li { border-top: 1px solid var(--color-line); }
+.reach-list a { display: grid; grid-template-columns: 72px minmax(0, 1fr) 20px; align-items: center; gap: 12px; min-height: 60px; padding: 12px 8px; margin-inline: -8px; border-radius: 12px; color: var(--color-ink-2); transition: background-color 160ms var(--ease-out); }
+.reach-list a:hover { background: var(--color-panel); }
+.reach-list .k { font-size: 15px; color: var(--color-muted); }
+.reach-list .v { font-size: 16px; overflow-wrap: anywhere; }
+.reach-list .v.big, .reach-list .v.tel { font-weight: 600; color: var(--color-ink); }
+.reach-list .v.big { font-size: 24px; }
+.reach-list .v.tel { font-size: 20px; }
+.reach-list .go { width: 20px; height: 20px; color: var(--color-accent); }
+.reach-list li:first-child { border-top: 0; }
+.reach-list li:first-child a { min-height: 72px; }
 
 .form { padding: 40px; border-radius: var(--r-xl); background: var(--color-panel); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .form h3 { grid-column: 1 / -1; }
@@ -364,6 +370,22 @@ section { padding-block: var(--section) 0; }
 .btn svg, .nav-cta svg { transition: transform 200ms var(--ease-out); }
 .btn:hover svg, .nav-cta:hover svg { transform: translateX(2px); }
 
+
+/* phone menu: links follow each other in */
+.m-menu:not([hidden]) li { animation: fade-up 360ms var(--ease-out) both; }
+.m-menu:not([hidden]) li:nth-child(2) { animation-delay: 30ms; } .m-menu:not([hidden]) li:nth-child(3) { animation-delay: 60ms; }
+.m-menu:not([hidden]) li:nth-child(4) { animation-delay: 90ms; } .m-menu:not([hidden]) li:nth-child(5) { animation-delay: 120ms; }
+.m-menu:not([hidden]) .btn { animation: fade-up 360ms var(--ease-out) 150ms both; }
+/* contact card: rows come in one after another, like the price table */
+.js .reach.up .reach-list li { opacity: 0; transform: translateY(12px); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); }
+.js .reach.up.on .reach-list li { opacity: 1; transform: none; }
+.js .reach.up.on .reach-list li:nth-child(2) { transition-delay: 70ms; } .js .reach.up.on .reach-list li:nth-child(3) { transition-delay: 140ms; }
+.js .reach.up.on .reach-list li:nth-child(4) { transition-delay: 210ms; } .js .reach.up.on .reach-list li:nth-child(5) { transition-delay: 280ms; }
+/* form: a missing field nudges sideways so the eye finds it; the message fades in */
+@keyframes nudge { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+.field .bad { animation: nudge 360ms var(--ease-out); border-color: oklch(55% 0.16 30); }
+.status:not(:empty) { animation: fade-up 260ms var(--ease-out); }
+
 /* scroll reveal */
 .js .up { opacity: 0; transform: translateY(32px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
 .js .up.on { opacity: 1; transform: none; }
@@ -389,8 +411,9 @@ section { padding-block: var(--section) 0; }
   .split-head { position: static; }
   .steps { gap: 64px; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .price-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; }
-  .price-row span[role=cell]:not(.won) { grid-column: 1 / -1; grid-row: 2; }
+  .price-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .price-ask { flex-direction: column; align-items: stretch; padding: 24px 20px; }
+  .price-ask-actions { flex-direction: column; }
 }
 
 @media (max-width: 640px) {
@@ -433,9 +456,11 @@ section { padding-block: var(--section) 0; }
   .price-notes { padding-inline: 24px; }
   .center { text-align: left; }
   .center .lead { margin-left: 0; }
-  .reach, .form { padding: 28px 20px; border-radius: var(--r-l); }
-  .reach .big { font-size: 36px; }
-  .reach .c-actions { display: none; }
+  .reach { padding: 24px 20px 8px; }
+  .form { padding: 28px 20px; border-radius: var(--r-l); }
+  .reach-list .v.big { font-size: 22px; }
+  .reach-list .v.tel { font-size: 18px; }
+  .reach-list a { grid-template-columns: 60px minmax(0, 1fr) 20px; }
   .form { grid-template-columns: minmax(0, 1fr); }
   .form-foot .btn { width: 100%; }
   .callbar { transform: translateY(110%); transition: transform 320ms var(--ease-out); display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: oklch(100% 0 0 / 0.98); box-shadow: 0 -1px 0 var(--color-line); }
@@ -457,7 +482,7 @@ section { padding-block: var(--section) 0; }
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.5 1.5 0 0 1-1.5 1.5A16.5 16.5 0 0 1 3.5 5 1.5 1.5 0 0 1 5 3.5Z"/></symbol>
-  <symbol id="i-talk" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.3 0 .7.1 1 .1 5 0 9-3.1 9-7S17 4 12 4Z"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4.5 3v-3H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M7.5 10.5h9M7.5 13.5h6"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 3.5h8l4 4v13H6Z M14 3.5v4h4 M9 12h6 M9 16h6"/></symbol>
   <symbol id="logo" viewBox="0 0 260 104">
     <ellipse class="logo-oval" cx="130" cy="52" rx="127" ry="49"/>
@@ -473,7 +498,7 @@ section { padding-block: var(--section) 0; }
       <ul>
         <li><a href="#who">맡는 곳</a></li>
         <li><a href="#process">작업 방식</a></li>
-        <li><a href="#price">요금</a></li>
+        <li><a href="#price">비용 안내</a></li>
         <li><a href="#cases">시공 사례</a></li>
         <li><a href="#contact">견적 문의</a></li>
       </ul>
@@ -487,7 +512,7 @@ section { padding-block: var(--section) 0; }
     <ul>
       <li><a href="#who">맡는 곳</a></li>
       <li><a href="#process">작업 방식</a></li>
-      <li><a href="#price">요금</a></li>
+      <li><a href="#price">비용 안내</a></li>
       <li><a href="#cases">시공 사례</a></li>
       <li><a href="#contact">견적 문의</a></li>
     </ul>
@@ -642,17 +667,23 @@ section { padding-block: var(--section) 0; }
   <section id="price">
     <div class="wrap">
       <div class="center">
-        <h2 class="up">종류별 분해 범위와 요금</h2>
-        <p class="lead up">대수가 많거나 설치 환경이 까다로우면 현장을 보고 따로 견적을 드립니다.</p>
+        <h2 class="up">기종별 분해 범위와<br>비용 안내</h2>
+        <p class="lead up">비용은 대수, 기종, 현장 환경에 따라 달라서 정해진 가격표가 없습니다. 현장 사진이나 목록을 보내 주시면 확인하고 견적을 드립니다.</p>
       </div>
-      <div class="price up" role="table" aria-label="종류별 요금">
-        <div class="price-row" role="row"><b role="rowheader">천장형</b><span role="cell">시스템 에어컨 1way, 2way, 4way, 원형</span><span class="won num tbd" role="cell">대당 기입 예정</span></div>
-        <div class="price-row" role="row"><b role="rowheader">스탠드</b><span role="cell">전면 패널, 필터, 송풍팬, 열교환기</span><span class="won num tbd" role="cell">대당 기입 예정</span></div>
-        <div class="price-row" role="row"><b role="rowheader">벽걸이</b><span role="cell">전면 패널부터 송풍팬까지 완전 분해</span><span class="won num tbd" role="cell">대당 기입 예정</span></div>
-        <div class="price-row" role="row"><b role="rowheader">2in1</b><span role="cell">스탠드와 벽걸이 한 세트</span><span class="won num tbd" role="cell">기입 예정</span></div>
+      <div class="price up" role="table" aria-label="기종별 분해 범위">
+        <div class="price-row" role="row"><b role="rowheader">천장형</b><span role="cell">시스템 에어컨 1way, 2way, 4way, 원형</span></div>
+        <div class="price-row" role="row"><b role="rowheader">스탠드</b><span role="cell">전면 패널, 필터, 송풍팬, 열교환기</span></div>
+        <div class="price-row" role="row"><b role="rowheader">벽걸이</b><span role="cell">전면 패널부터 송풍팬까지 완전 분해</span></div>
+        <div class="price-row" role="row"><b role="rowheader">2in1</b><span role="cell">스탠드와 벽걸이 한 세트</span></div>
+      </div>
+      <div class="price-ask up">
+        <p><b>비용 문의</b>대수와 지역을 알려 주시면 출장비까지 포함해 견적을 드립니다.</p>
+        <div class="price-ask-actions">
+          <a class="btn btn-fill" href="#quote"><svg aria-hidden="true"><use href="#i-doc"/></svg>견적 요청하기</a>
+          <a class="btn btn-soft num" href="tel:0516231113"><svg aria-hidden="true"><use href="#i-phone"/></svg>051-623-1113</a>
+        </div>
       </div>
       <div class="price-notes">
-        <p><b>출장비</b>지역별 출장비 기준을 여기에 적습니다. <span class="slot">기준 입력</span></p>
         <p><b>정기 관리</b>세척 말고도 작동 점검, 냄새와 물 샘 원인 확인, 정기 관리 계약을 상담합니다.</p>
       </div>
     </div>
@@ -676,18 +707,17 @@ section { padding-block: var(--section) 0; }
       <h2 class="center up">대수와 지역만 알려 주시면<br>견적을 드립니다</h2>
       <div class="contact-grid">
         <div class="reach up">
-          <small>대표 번호</small>
-          <a class="big num" href="tel:0516231113">051-623-1113</a>
-          <a class="mob num" href="tel:01056999063">담당자 010-5699-9063</a>
-          <div class="c-actions">
-            <a class="btn btn-soft" href="#kakao" data-kakao><svg class="k-dot" aria-hidden="true"><use href="#i-talk"/></svg>카카오톡 상담</a>
-            <button class="btn btn-soft copy" type="button" data-copy="051-623-1113" aria-label="대표 번호 복사"><span class="copy-label">번호 복사</span></button>
+          <div class="reach-top">
+            <svg class="reach-logo" viewBox="0 0 260 104" role="img" aria-label="세진 clean"><use href="#logo"/></svg>
+            <p class="reach-name"><span>대표</span> 김창원</p>
           </div>
-          <dl class="info">
-            <div><dt>대표</dt><dd>김창원</dd></div>
-            <div><dt>사무실</dt><dd><a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%84%9D%EC%82%AC%EB%A1%9C33%EB%B2%88%EA%B8%B8%2028" target="_blank" rel="noopener">부산광역시 동래구 석사로33번길 28</a></dd></div>
-            <div><dt>이메일</dt><dd><a href="mailto:sejin11137@naver.com">sejin11137@naver.com</a></dd></div>
-          </dl>
+          <ul class="reach-list">
+            <li><a href="tel:0516231113"><span class="k">전화</span><span class="v big num">051-623-1113</span><svg class="go" aria-hidden="true"><use href="#i-phone"/></svg></a></li>
+            <li><a href="tel:01056999063"><span class="k">휴대폰</span><span class="v tel num">010-5699-9063</span><svg class="go" aria-hidden="true"><use href="#i-phone"/></svg></a></li>
+            <li><a href="sms:01056999063"><span class="k">문자</span><span class="v">사진과 대수 보내기</span><svg class="go" aria-hidden="true"><use href="#i-sms"/></svg></a></li>
+            <li><a href="mailto:sejin11137@naver.com"><span class="k">이메일</span><span class="v">sejin11137@naver.com</span></a></li>
+            <li><a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%84%9D%EC%82%AC%EB%A1%9C33%EB%B2%88%EA%B8%B8%2028" target="_blank" rel="noopener"><span class="k">사무실</span><span class="v">부산광역시 동래구 석사로33번길 28</span></a></li>
+          </ul>
         </div>
 
         <form class="form up" id="quote" novalidate>
@@ -731,15 +761,10 @@ section { padding-block: var(--section) 0; }
 <div class="callbar" aria-label="빠른 연락">
   <a class="btn btn-fill" href="tel:0516231113"><svg aria-hidden="true"><use href="#i-phone"/></svg>전화</a>
   <a class="btn btn-soft" href="#contact"><svg aria-hidden="true"><use href="#i-doc"/></svg>견적</a>
-  <a class="btn btn-soft" href="#kakao" data-kakao><svg class="k-dot" aria-hidden="true"><use href="#i-talk"/></svg>카톡</a>
+  <a class="btn btn-soft" href="sms:01056999063"><svg aria-hidden="true"><use href="#i-sms"/></svg>문자</a>
 </div>
 
 <script>
-  document.querySelectorAll('[data-kakao]').forEach((a) => a.addEventListener('click', (e) => {
-    e.preventDefault();
-    alert('카카오톡 채널 주소가 들어갈 자리입니다. (목업)');
-  }));
-
   document.querySelectorAll('.copy').forEach((b) => {
     let t;
     b.addEventListener('click', async () => {
@@ -898,13 +923,24 @@ section { padding-block: var(--section) 0; }
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const need = [['org', '기관이나 업체 이름을 적어 주세요.'], ['name', '담당자 성함을 적어 주세요.'], ['area', '현장 지역을 적어 주세요. 예: 경남 김해시']];
-    for (const [k, msg] of need) { const el = form.elements[k]; if (!el.value.trim()) { status.textContent = msg; el.focus(); return; } }
+    const flag = (el, msg) => { status.textContent = ''; void status.offsetWidth; status.textContent = msg; el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); el.focus(); };
+    form.querySelectorAll('.bad').forEach((x) => x.classList.remove('bad'));
+    for (const [k, msg] of need) { const el = form.elements[k]; if (!el.value.trim()) { flag(el, msg); return; } }
     const tel = form.elements.tel;
-    if (!/^[0-9\-\s]{9,}$/.test(tel.value.trim())) { status.textContent = '연락받을 번호를 다시 확인해 주세요. 예: 010-1234-5678'; tel.focus(); return; }
+    if (!/^[0-9\-\s]{9,}$/.test(tel.value.trim())) { flag(tel, '연락받을 번호를 다시 확인해 주세요. 예: 010-1234-5678'); return; }
     status.textContent = '';
     const done = form.querySelector('.done');
     done.hidden = false; done.classList.remove('in'); void done.offsetWidth; done.classList.add('in');
   });
+
+  form.addEventListener('input', (e) => e.target.classList.remove('bad'));
+
+  // header hairline appears once the page has scrolled
+  (() => {
+    const nav = document.querySelector('.nav'); let on = null;
+    const f = () => { const v = scrollY > 8; if (v !== on) { nav.classList.toggle('scrolled', v); on = v; } };
+    addEventListener('scroll', f, { passive: true }); f();
+  })();
 
   // statement fill + process line, both driven by one scroll handler
   (() => {
