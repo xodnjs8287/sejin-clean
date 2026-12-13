@@ -24,11 +24,11 @@
   --color-muted: oklch(49% 0.008 250);
   --color-line: oklch(90.5% 0.006 250);
   --color-black: oklch(17% 0.006 250);
-  --color-fill: oklch(28% 0.075 255);
-  --color-fill-hover: oklch(23% 0.07 255);
+  --color-fill: oklch(34% 0.09 254);
+  --color-fill-hover: oklch(29% 0.085 255);
   --color-white: oklch(100% 0 0);
-  --color-accent-light: oklch(85% 0.055 240);
-  --color-accent: oklch(40% 0.09 252);
+  --color-accent-light: oklch(86% 0.05 250);
+  --color-accent: oklch(34% 0.09 254);
   --color-kakao: oklch(90% 0.17 100);
   --color-focus: oklch(55% 0.14 252);
 
@@ -77,7 +77,7 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 .btn-fill { background: var(--color-fill); color: var(--color-white); }
 .btn-fill:hover { background: var(--color-fill-hover); }
 .btn-soft { background: var(--color-panel-2); color: var(--color-ink); }
-.btn-soft:hover { background: oklch(90.5% 0.007 85); }
+.btn-soft:hover { background: oklch(90.5% 0.008 250); }
 .k-dot { color: var(--color-kakao); }
 .btn-soft .k-dot { color: oklch(40% 0.08 90); }
 
@@ -219,17 +219,17 @@ section { padding-block: var(--section) 0; }
 .contact { padding-bottom: var(--section); }
 .contact-grid { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
 .reach { position: sticky; top: 96px; padding: 40px; border-radius: var(--r-xl); background: var(--color-fill); color: var(--color-white); }
-.reach small { display: block; font-size: 15px; color: oklch(84% 0.03 250); }
+.reach small { display: block; font-size: 15px; color: oklch(84% 0.035 252); }
 .reach .big { display: block; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0; }
 .reach .mob { display: inline-block; padding-block: 8px; font-size: 18px; color: var(--color-accent-light); font-weight: 600; }
 .reach .c-actions { margin-top: 24px; display: grid; gap: 10px; }
-.reach .btn-soft { background: oklch(35% 0.07 255); color: var(--color-white); }
-.reach .btn-soft:hover { background: oklch(39% 0.07 255); }
+.reach .btn-soft { background: oklch(41% 0.08 254); color: var(--color-white); }
+.reach .btn-soft:hover { background: oklch(45% 0.08 254); }
 .reach .btn-soft .k-dot { color: var(--color-kakao); }
-.info { margin-top: 32px; padding-top: 24px; border-top: 1px solid oklch(38% 0.06 255); display: grid; gap: 10px; font-size: 16px; }
+.info { margin-top: 32px; padding-top: 24px; border-top: 1px solid oklch(100% 0 0 / 0.16); display: grid; gap: 10px; font-size: 16px; }
 .info div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
-.info dt { color: oklch(80% 0.03 250); }
-.info a { display: inline-block; padding-block: 12px; margin-block: -12px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: oklch(55% 0.006 250); }
+.info dt { color: oklch(84% 0.035 252); }
+.info a { display: inline-block; padding-block: 12px; margin-block: -12px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: oklch(100% 0 0 / 0.45); }
 
 .form { padding: 40px; border-radius: var(--r-xl); background: var(--color-panel); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .form h3 { grid-column: 1 / -1; }
