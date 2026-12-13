@@ -82,7 +82,7 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 .btn-soft .k-dot { color: oklch(40% 0.08 90); }
 
 /* nav */
-.nav { position: sticky; top: 0; z-index: 20; background: oklch(100% 0 0 / 0.86); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); }
+.nav { position: sticky; top: 0; z-index: 20; background: oklch(100% 0 0 / 0.97); box-shadow: 0 1px 0 oklch(92% 0.004 250 / 0.6); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
 .wordmark { display: block; }
 .wordmark svg { width: 104px; height: auto; }
@@ -129,23 +129,25 @@ section { padding-block: var(--section) 0; }
 
 /* before / after */
 .ba-bleed { width: 100vw; margin: 64px 0 0 calc(50% - 50vw); }
-.ba { --ix: 0px; --iy: 0px; --ir: 0px; position: relative; aspect-ratio: 16 / 6.2; max-height: 80svh; width: 100%; clip-path: inset(var(--iy) var(--ix) round var(--ir)); overflow: hidden; background: var(--color-panel); user-select: none; touch-action: pan-y; cursor: ew-resize; --pos: 50; }
+.ba { --ix: 0px; --iy: 0px; --ir: 0px; position: relative; aspect-ratio: 16 / 6.2; max-height: 80svh; width: 100%; clip-path: inset(var(--iy) var(--ix) round var(--ir)); overflow: hidden; background: var(--color-panel); user-select: none; touch-action: pan-y; cursor: ew-resize; }
 .ba-side { position: absolute; inset: 0; }
 .ba-before { background: var(--color-panel-2); }
 .ba-ph { white-space: normal; word-break: keep-all; position: absolute; top: 50%; transform: translateY(-50%); width: 50%; padding: 0 64px; text-align: center; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: oklch(62% 0.008 250); }
 .ba-before .ba-ph { left: 0; }
 .ba-after .ba-ph { right: 0; }
-.ba-after { background: var(--color-panel); clip-path: inset(0 0 0 calc(var(--pos) * 1%)); }
+.ba-win { position: absolute; inset: 0; overflow: hidden; transform: translate3d(50%, 0, 0); will-change: transform; }
+.ba-after { background: var(--color-panel); transform: translate3d(-50%, 0, 0); will-change: transform; }
 .ba-empty { position: absolute; left: 50%; bottom: calc(var(--iy) + 28px); transform: translateX(-50%); width: max-content; max-width: 90%; padding: 8px 16px; border-radius: 999px; background: var(--color-white); font-size: 15px; color: var(--color-body); z-index: 2; pointer-events: none; text-align: center; }
 .ba-tag { position: absolute; top: calc(var(--iy) + 24px); z-index: 2; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; }
 .ba-tag-l { left: calc(var(--ix) + 24px); background: var(--color-fill); color: var(--color-white); }
 .ba-tag-r { right: calc(var(--ix) + 24px); background: var(--color-white); color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-line); }
-.ba-track { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; transform: translateX(calc(var(--pos) * 1%)); z-index: 1; pointer-events: none; }
+.ba-track { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; transform: translate3d(50%, 0, 0); will-change: transform; z-index: 1; pointer-events: none; }
 .ba-track::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--color-white); }
 .ba-handle { position: absolute; top: 50%; left: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: var(--color-white); color: var(--color-ink); display: grid; place-items: center; box-shadow: 0 6px 24px oklch(20% 0.006 250 / 0.16); pointer-events: auto; transition: transform 160ms var(--ease-out); }
 .ba-handle svg { width: 22px; height: 22px; }
 .ba.drag .ba-handle { transform: scale(1.08); }
-.ba.settle .ba-track, .ba.settle .ba-after { transition: transform 420ms var(--ease-out), clip-path 420ms var(--ease-out); }
+.ba.settle .ba-track, .ba.settle .ba-win, .ba.settle .ba-after { transition: transform 420ms var(--ease-out); }
+.ba { contain: layout paint; }
 
 /* who: photo with floating chips */
 .who-stage { position: relative; margin: 64px auto 0; max-width: 960px; }
@@ -378,7 +380,7 @@ section { padding-block: var(--section) 0; }
   .reach .c-actions { display: none; }
   .form { grid-template-columns: minmax(0, 1fr); }
   .form-foot .btn { width: 100%; }
-  .callbar { transform: translateY(110%); transition: transform 320ms var(--ease-out); display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: oklch(100% 0 0 / 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 -1px 0 var(--color-line); }
+  .callbar { transform: translateY(110%); transition: transform 320ms var(--ease-out); display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: oklch(100% 0 0 / 0.98); box-shadow: 0 -1px 0 var(--color-line); }
   .callbar.show { transform: none; }
   .callbar .btn { min-height: 52px; padding: 0 10px; font-size: 16px; border-radius: 14px; }
 }
@@ -455,7 +457,7 @@ section { padding-block: var(--section) 0; }
 
       <div class="ba-bleed"><div class="ba" id="ba">
         <div class="ba-side ba-before"><span class="ba-ph">곰팡이 낀 송풍팬</span></div>
-        <div class="ba-side ba-after"><span class="ba-ph">세척 후 같은 송풍팬</span></div>
+        <div class="ba-win"><div class="ba-side ba-after"><span class="ba-ph">세척 후 같은 송풍팬</span></div></div>
         <p class="ba-empty">실제 현장 사진이 들어갈 자리</p>
         <span class="ba-tag ba-tag-l">세척 전</span><span class="ba-tag ba-tag-r">세척 후</span>
         <div class="ba-track"><div class="ba-handle" role="slider" tabindex="0" aria-label="세척 전후 비교" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div></div>
@@ -738,6 +740,7 @@ section { padding-block: var(--section) 0; }
       const startTop = r.top + scrollY, travel = Math.max(200, startTop - 80);
       let p = calm ? 0 : Math.min(1, Math.max(0, scrollY / travel));
       p = 1 - Math.pow(1 - p, 3);
+      const key = p.toFixed(3); if (key === ba._last) return; ba._last = key;
       ba.style.setProperty('--ix', (startX * (1 - p)).toFixed(1) + 'px');
       ba.style.setProperty('--iy', (r.height * 0.04 * (1 - p)).toFixed(1) + 'px');
       ba.style.setProperty('--ir', ((vw <= 640 ? 28 : 40) * (1 - p)).toFixed(1) + 'px');
@@ -770,29 +773,34 @@ section { padding-block: var(--section) 0; }
   (() => {
     const ba = document.getElementById('ba'); if (!ba) return;
     const handle = ba.querySelector('.ba-handle');
-    let dragging = false;
-    const set = (v) => { ba.style.setProperty('--pos', v.toFixed(2)); handle.setAttribute('aria-valuenow', Math.round(Math.min(100, Math.max(0, v)))); };
+    const track = ba.querySelector('.ba-track'), win = ba.querySelector('.ba-win'), after = ba.querySelector('.ba-after');
+    let dragging = false, cur = 50, want = 50, frame = 0, rect = null;
+    const paint = () => {
+      frame = 0; cur = want;
+      const t = 'translate3d(' + cur.toFixed(2) + '%,0,0)';
+      track.style.transform = t; win.style.transform = t;
+      after.style.transform = 'translate3d(' + (-cur).toFixed(2) + '%,0,0)';
+      handle.setAttribute('aria-valuenow', Math.round(Math.min(100, Math.max(0, cur))));
+    };
+    const set = (v) => { want = v; if (!frame) frame = requestAnimationFrame(paint); };
     const band = (over) => (1 - 1 / (over * 0.55 / 100 + 1)) * 100 * 0.12;
     const fromEvent = (e) => {
-      const r = ba.getBoundingClientRect();
-      const raw = ((e.clientX - r.left) / r.width) * 100;
+      const raw = ((e.clientX - rect.left) / rect.width) * 100;
       if (raw < 0) return -band(-raw);
       if (raw > 100) return 100 + band(raw - 100);
       return raw;
     };
-    ba.addEventListener('pointerdown', (e) => { dragging = true; ba.classList.remove('settle'); ba.classList.add('drag'); ba.setPointerCapture(e.pointerId); set(fromEvent(e)); });
+    ba.addEventListener('pointerdown', (e) => { dragging = true; rect = ba.getBoundingClientRect(); ba.classList.remove('settle'); ba.classList.add('drag'); ba.setPointerCapture(e.pointerId); set(fromEvent(e)); });
     ba.addEventListener('pointermove', (e) => { if (dragging) set(fromEvent(e)); });
     const end = () => {
       if (!dragging) return; dragging = false; ba.classList.remove('drag');
-      const v = parseFloat(ba.style.getPropertyValue('--pos'));
-      if (v < 0 || v > 100) { ba.classList.add('settle'); set(Math.min(100, Math.max(0, v))); }
+      if (want < 0 || want > 100) { ba.classList.add('settle'); set(Math.min(100, Math.max(0, want))); }
     };
     ba.addEventListener('pointerup', end); ba.addEventListener('pointercancel', end);
     handle.addEventListener('keydown', (e) => {
-      const v = parseFloat(ba.style.getPropertyValue('--pos')) || 50;
       const step = e.shiftKey ? 10 : 2;
-      if (e.key === 'ArrowLeft') { set(Math.max(0, v - step)); e.preventDefault(); }
-      if (e.key === 'ArrowRight') { set(Math.min(100, v + step)); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { ba.classList.add('settle'); set(Math.max(0, want - step)); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { ba.classList.add('settle'); set(Math.min(100, want + step)); e.preventDefault(); }
     });
   })();
 
