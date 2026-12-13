@@ -71,7 +71,9 @@ p { margin: 0; text-wrap: pretty; }
 .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
 section { padding-block: clamp(80px, 10vw, 136px); }
 
-.slot { display: inline-block; padding: 0 8px; border-radius: 6px; border: 1px dashed var(--color-gold-ink); color: var(--color-gold-ink); font-size: 0.85em; font-weight: 600; letter-spacing: 0; }
+.ph { border-bottom: 1px dotted currentColor; }
+.tbd { color: var(--color-muted); font-weight: 500; font-size: 16px; }
+.slot { display: inline-block; font-size: max(14px, 0.85em); padding: 0 8px; border-radius: 6px; border: 1px dashed var(--color-gold-ink); color: var(--color-gold-ink); font-size: 0.85em; font-weight: 600; letter-spacing: 0; }
 
 /* ---------- buttons: one filled recipe, one outline ---------- */
 .btn {
@@ -115,7 +117,7 @@ section { padding-block: clamp(80px, 10vw, 136px); }
 .hero .lede { margin-top: 28px; font-size: 20px; color: var(--color-ink-2); max-width: 26ch; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
 .hero .sub { margin-top: 18px; font-size: 15px; color: var(--color-muted); }
-.hero .sub a { color: var(--color-ink); font-weight: 700; }
+.hero .sub a { color: var(--color-ink); font-weight: 700; display: inline-block; padding-block: 12px; margin-block: -12px; }
 .rv { display: block; clip-path: inset(0 0 -0.12em 0); }
 .rv > span { display: block; animation: rise 800ms var(--ease-out) both; animation-delay: calc(100ms + var(--i) * 90ms); }
 @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
@@ -123,7 +125,6 @@ section { padding-block: clamp(80px, 10vw, 136px); }
 /* signature: before/after slider */
 .ba { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: clip; touch-action: pan-y; user-select: none; cursor: ew-resize; background: var(--color-bg-2); }
 .ba-side { position: absolute; inset: 0; display: grid; align-content: end; padding: 24px; font-size: 14px; color: var(--color-muted); }
-.ba-before { background: oklch(88% 0.012 80); color: var(--color-ink-2); }
 .ba-after { background: var(--color-white); justify-items: end; text-align: right; clip-path: inset(0 0 0 calc(var(--pos) * 1%)); box-shadow: inset 0 0 0 1px var(--color-line); }
 .ba-tag { position: absolute; top: 16px; padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; z-index: 2; }
 .ba-tag-l { left: 16px; background: var(--color-black); color: var(--color-on-black); }
@@ -135,7 +136,8 @@ section { padding-block: clamp(80px, 10vw, 136px); }
 .ba.drag .ba-handle { transform: scale(0.94); cursor: grabbing; }
 .ba.settle .ba-after { transition: clip-path 420ms var(--ease-out); }
 .ba.settle .ba-track { transition: transform 420ms var(--ease-out); }
-.ba-cap { margin-top: 12px; font-size: 14px; color: var(--color-muted); }
+.ba-empty { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); width: max-content; max-width: 90%; margin: 0; padding: 6px 14px; border-radius: 999px; background: var(--color-white); box-shadow: inset 0 0 0 1px var(--color-line); text-align: center; font-size: 14px; color: var(--color-ink-2); z-index: 2; pointer-events: none; }
+.ba-before { background: var(--color-bg-2); }
 
 /* ---------- symptoms: sticky head + ledger of customer words ---------- */
 .ledger { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--gap); align-items: start; }
@@ -155,9 +157,8 @@ section { padding-block: clamp(80px, 10vw, 136px); }
 .timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--color-black); }
 .timeline li { padding: 20px 20px 0 0; }
 .timeline li + li { padding-left: 20px; border-left: 1px solid var(--color-line-2); }
-.timeline .step { font-size: 14px; font-weight: 700; color: var(--color-gold-ink); }
-.timeline h3 { font-size: 22px; margin: 6px 0 8px; }
-.timeline p { font-size: 16px; color: var(--color-ink-2); }
+.timeline h3 { font-size: 22px; margin: 0 0 8px; }
+.timeline p { font-size: 17px; color: var(--color-ink-2); }
 
 /* ---------- cases: one featured + the record ---------- */
 .feature { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: end; margin-top: 56px; }
@@ -210,7 +211,7 @@ section { padding-block: clamp(80px, 10vw, 136px); }
 .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 88px); }
 .contact .big { display: block; font-size: clamp(40px, 5vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; text-decoration: none; margin-top: 28px; }
 .contact .big:hover { color: var(--color-gold-ink); }
-.contact .mob { display: inline-block; margin-top: 8px; font-size: 19px; font-weight: 700; color: var(--color-ink-2); text-decoration: none; }
+.contact .mob { display: inline-block; margin-top: 8px; padding-block: 6px; font-size: 19px; font-weight: 700; color: var(--color-ink-2); text-decoration: none; }
 .c-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 .c-actions .btn { min-height: 48px; padding: 0 18px; font-size: 15px; }
 .copy .ic { position: relative; width: 20px; height: 20px; }
@@ -228,8 +229,8 @@ section { padding-block: clamp(80px, 10vw, 136px); }
 .field { display: flex; flex-direction: column; gap: 6px; transition: opacity var(--dur-hover) ease; }
 .field.wide { grid-column: 1 / -1; }
 .field label { font-size: 15px; font-weight: 700; }
-.opt { font-size: 13px; font-weight: 500; color: var(--color-muted); margin-left: 6px; }
-.hint { font-size: 13px; color: var(--color-muted); min-height: 1lh; }
+.opt { font-size: 14px; font-weight: 500; color: var(--color-muted); margin-left: 6px; }
+.hint { font-size: 14px; color: var(--color-muted); min-height: 1lh; }
 .field input, .field select, .field textarea {
   font: 500 16px/1.4 var(--font-body); color: var(--color-ink);
   background: var(--color-white); border: 1px solid var(--color-line-2); border-radius: var(--radius-s);
@@ -270,6 +271,9 @@ section { padding-block: clamp(80px, 10vw, 136px); }
 
 .callbar { display: none; }
 
+@media (min-width: 961px) {
+  .hero { min-height: min(calc(100svh - 72px), 960px); display: grid; align-content: center; }
+}
 @media (max-width: 960px) {
   .nav ul { display: none; }
   .hero .wrap, .ledger, .promise .wrap, .faq-wrap, .contact, .feature { grid-template-columns: minmax(0, 1fr); }
@@ -288,6 +292,7 @@ section { padding-block: clamp(80px, 10vw, 136px); }
   .wordmark svg { width: 108px; }
   .hero .actions .btn { flex: 1 1 100%; }
   .form { grid-template-columns: minmax(0, 1fr); }
+  .c-actions { display: none; }
   .price thead, .record thead { display: none; }
   .price, .price tbody, .price tr, .price td { display: block; width: auto !important; }
   .price tr { padding: 18px 20px; border-bottom: 1px solid var(--color-line); }
@@ -357,13 +362,13 @@ section { padding-block: clamp(80px, 10vw, 136px); }
       </div>
       <figure style="margin:0">
         <div class="ba" id="ba" style="--pos:50">
-          <div class="ba-side ba-before">세척 전 송풍팬 사진</div>
-          <div class="ba-side ba-after">같은 송풍팬, 세척 후</div>
+          <div class="ba-side ba-before"></div>
+          <div class="ba-side ba-after"></div>
+          <p class="ba-empty">세척 전과 후 송풍팬 사진이 들어갈 자리</p>
           <span class="ba-tag ba-tag-l">세척 전</span><span class="ba-tag ba-tag-r">세척 후</span>
           <div class="ba-track"><div class="ba-handle" role="slider" tabindex="0" aria-label="세척 전후 비교" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div></div>
         </div>
-        <figcaption class="ba-cap">손잡이를 좌우로 끌어 보세요.</figcaption>
-      </figure>
+              </figure>
     </div>
   </section>
 
@@ -389,11 +394,11 @@ section { padding-block: clamp(80px, 10vw, 136px); }
         <p>뜯기 전 상태와 닦은 뒤 상태를 직접 보여드립니다.</p>
       </div>
       <ol class="timeline">
-        <li><span class="step">1단계</span><h3>점검</h3><p>작동 상태, 냄새, 물 샘을 먼저 봅니다.</p></li>
-        <li><span class="step">2단계</span><h3>분해</h3><p>패널, 필터, 송풍팬, 드레인판을 떼어냅니다.</p></li>
-        <li><span class="step">3단계</span><h3>세척</h3><p>열교환기와 떼어낸 부품을 하나씩 닦습니다.</p></li>
-        <li><span class="step">4단계</span><h3>건조, 살균</h3><p>물기를 말리고 살균 처리합니다.</p></li>
-        <li><span class="step">5단계</span><h3>조립, 시운전</h3><p>다시 켜서 바람, 온도, 소리를 확인합니다.</p></li>
+        <li><h3>점검</h3><p>작동 상태, 냄새, 물 샘을 먼저 봅니다.</p></li>
+        <li><h3>분해</h3><p>패널, 필터, 송풍팬, 드레인판을 떼어냅니다.</p></li>
+        <li><h3>세척</h3><p>열교환기와 떼어낸 부품을 하나씩 닦습니다.</p></li>
+        <li><h3>건조, 살균</h3><p>물기를 말리고 살균 처리합니다.</p></li>
+        <li><h3>조립, 시운전</h3><p>다시 켜서 바람, 온도, 소리를 확인합니다.</p></li>
       </ol>
     </div>
   </section>
@@ -404,9 +409,9 @@ section { padding-block: clamp(80px, 10vw, 136px); }
       <article class="feature">
         <div class="photo">현장 사진 (분해한 모습이나 세척 후 모습)</div>
         <div>
-          <h3><span class="slot">동네 입력</span> 스탠드 에어컨</h3>
-          <p class="meta">가정집, 분해 세척, <span class="slot">날짜</span></p>
-          <blockquote>이 집 손님이 남긴 후기를 그대로 옮겨 넣는 자리입니다. 당근이나 네이버 후기를 쓰면 됩니다.<cite><span class="slot">작성자</span> 님, 당근 후기</cite></blockquote>
+          <h3><span class="ph">○○동</span> 스탠드 에어컨</h3>
+          <p class="meta">가정집, 분해 세척, <span class="ph">○월 ○일</span></p>
+          <blockquote>이 집 손님이 남긴 후기를 그대로 옮겨 넣는 자리입니다. 당근이나 네이버 후기를 쓰면 됩니다.<cite><span class="ph">○○○</span> 님, 당근 후기</cite></blockquote>
         </div>
       </article>
 
@@ -414,9 +419,9 @@ section { padding-block: clamp(80px, 10vw, 136px); }
         <caption>작업 기록</caption>
         <thead><tr><th scope="col">날짜</th><th scope="col">동네</th><th scope="col">기종</th><th scope="col">작업</th></tr></thead>
         <tbody>
-          <tr><td data-label="날짜"><span class="slot">날짜</span></td><td data-label="동네"><span class="slot">동네</span></td><td data-label="기종">벽걸이</td><td data-label="작업">분해 세척</td></tr>
-          <tr><td data-label="날짜"><span class="slot">날짜</span></td><td data-label="동네"><span class="slot">동네</span></td><td data-label="기종">천장형 4way, 3대</td><td data-label="작업">매장 분해 세척</td></tr>
-          <tr><td data-label="날짜"><span class="slot">날짜</span></td><td data-label="동네"><span class="slot">동네</span></td><td data-label="기종">2in1</td><td data-label="작업">분해 세척</td></tr>
+          <tr><td data-label="날짜">○월 ○일</td><td data-label="동네">○○동</td><td data-label="기종">벽걸이</td><td data-label="작업">분해 세척</td></tr>
+          <tr><td data-label="날짜">○월 ○일</td><td data-label="동네">○○동</td><td data-label="기종">천장형 4way, 3대</td><td data-label="작업">매장 분해 세척</td></tr>
+          <tr><td data-label="날짜">○월 ○일</td><td data-label="동네">○○동</td><td data-label="기종">2in1</td><td data-label="작업">분해 세척</td></tr>
         </tbody>
       </table>
       <p class="more">사진이 더 있는 작업 기록은 <span class="slot">당근 비즈프로필 또는 블로그 링크</span>에서 보실 수 있습니다.</p>
@@ -426,16 +431,16 @@ section { padding-block: clamp(80px, 10vw, 136px); }
   <section id="price" class="band">
     <div class="wrap">
       <div class="split-head">
-        <h2>요금</h2>
+        <h2>종류별 분해 범위와 요금</h2>
         <p>모델과 설치 환경에 따라 달라질 수 있어, 가기 전에 전화로 먼저 말씀드립니다.</p>
       </div>
       <table class="price">
         <thead><tr><th scope="col">종류</th><th scope="col">분해 범위</th><th scope="col" style="text-align:right">요금</th></tr></thead>
         <tbody>
-          <tr><td class="name">벽걸이</td><td data-label="분해 범위">전면 패널부터 송풍팬까지 완전 분해</td><td class="won num" data-label="요금"><span class="slot">요금</span></td></tr>
-          <tr><td class="name">스탠드</td><td data-label="분해 범위">전면 패널, 필터, 송풍팬, 열교환기</td><td class="won num" data-label="요금"><span class="slot">요금</span></td></tr>
-          <tr><td class="name">천장형</td><td data-label="분해 범위">시스템 에어컨 1way, 2way, 4way, 원형</td><td class="won num" data-label="요금"><span class="slot">요금</span></td></tr>
-          <tr><td class="name">2in1</td><td data-label="분해 범위">스탠드와 벽걸이 한 세트</td><td class="won num" data-label="요금"><span class="slot">요금</span></td></tr>
+          <tr><td class="name">벽걸이</td><td data-label="분해 범위">전면 패널부터 송풍팬까지 완전 분해</td><td class="won num" data-label="요금"><span class="tbd">기입 예정</span></td></tr>
+          <tr><td class="name">스탠드</td><td data-label="분해 범위">전면 패널, 필터, 송풍팬, 열교환기</td><td class="won num" data-label="요금"><span class="tbd">기입 예정</span></td></tr>
+          <tr><td class="name">천장형</td><td data-label="분해 범위">시스템 에어컨 1way, 2way, 4way, 원형</td><td class="won num" data-label="요금"><span class="tbd">기입 예정</span></td></tr>
+          <tr><td class="name">2in1</td><td data-label="분해 범위">스탠드와 벽걸이 한 세트</td><td class="won num" data-label="요금"><span class="tbd">기입 예정</span></td></tr>
         </tbody>
       </table>
       <div class="price-notes">
@@ -452,14 +457,14 @@ section { padding-block: clamp(80px, 10vw, 136px); }
         <li><strong>대표가 직접 갑니다.</strong><span>김창원 대표가 직접 분해하고 닦습니다.</span></li>
         <li><strong>뜯은 모습을 보여드립니다.</strong><span>분해한 상태와 세척 후 모습을 사진으로 남겨 드립니다.</span></li>
         <li><strong>켜 보고 나옵니다.</strong><span>조립 후 바람, 온도, 소리를 같이 확인하고 마칩니다.</span></li>
-        <li><strong><span class="slot">기간</span> 안에 다시 봐 드립니다.</strong><span>같은 증상이 다시 생기면 연락 주세요.</span></li>
+        <li><strong><span class="ph">○개월</span> 안에 다시 봐 드립니다.</strong><span>같은 증상이 다시 생기면 연락 주세요.</span></li>
       </ul>
     </div>
   </section>
 
   <section id="faq">
     <div class="wrap faq-wrap">
-      <h2>자주 받는 질문</h2>
+      <h2>처음 맡기시는 분들이<br>묻는 것</h2>
       <div class="faq">
         <details><summary>그냥 청소랑 분해 세척은 뭐가 달라요?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="a">일반 청소는 필터와 겉면 위주입니다. 분해 세척은 송풍팬, 열교환기, 드레인판처럼 냄새와 곰팡이가 생기는 안쪽 부품까지 떼어내 닦습니다.</p></details>
         <details><summary>한 대에 얼마나 걸려요?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="a">한 대 기준 <span class="slot">소요 시간</span> 정도 걸립니다. 기종과 오염 정도에 따라 달라집니다.</p></details>
@@ -495,7 +500,7 @@ section { padding-block: clamp(80px, 10vw, 136px); }
       </div>
 
       <form class="form" id="quote" novalidate>
-        <h3>견적 문의 남기기</h3>
+        <h3>적어 주시면 전화드립니다</h3>
         <div class="field"><label for="f-name">이름</label><input id="f-name" name="name" autocomplete="name" placeholder="홍길동" required></div>
         <div class="field"><label for="f-tel">연락처</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" aria-describedby="h-tel" required><span class="hint" id="h-tel">숫자만 적어도 됩니다</span></div>
         <div class="field"><label for="f-type">에어컨 종류</label>
@@ -510,7 +515,7 @@ section { padding-block: clamp(80px, 10vw, 136px); }
         <p class="status" role="status" aria-live="polite"></p>
         <div class="done" hidden>
           <span class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
-          <div><strong>문의가 접수되었습니다</strong><p>목업이라 실제로 전송되지는 않습니다. 실제 사이트에서는 남기신 번호로 연락드립니다.</p></div>
+          <div><strong>아직 연결되지 않은 양식입니다</strong><p>목업이라 실제로 전송되지는 않습니다. 실제 사이트에서는 여기서 문의가 접수됩니다.</p></div>
         </div>
       </form>
     </div>
