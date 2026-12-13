@@ -115,9 +115,12 @@ section { padding-block: var(--section) 0; }
 
 /* before / after */
 .ba-bleed { width: 100vw; margin: 64px 0 0 calc(50% - 50vw); }
-.ba { --ix: 0px; --iy: 0px; --ir: 0px; position: relative; aspect-ratio: 16 / 7; max-height: 86svh; width: 100%; clip-path: inset(var(--iy) var(--ix) round var(--ir)); overflow: hidden; background: var(--color-panel); user-select: none; touch-action: pan-y; cursor: ew-resize; --pos: 50; }
+.ba { --ix: 0px; --iy: 0px; --ir: 0px; position: relative; aspect-ratio: 16 / 6.2; max-height: 80svh; width: 100%; clip-path: inset(var(--iy) var(--ix) round var(--ir)); overflow: hidden; background: var(--color-panel); user-select: none; touch-action: pan-y; cursor: ew-resize; --pos: 50; }
 .ba-side { position: absolute; inset: 0; }
 .ba-before { background: var(--color-panel-2); }
+.ba-ph { white-space: normal; word-break: keep-all; position: absolute; top: 50%; transform: translateY(-50%); width: 50%; padding: 0 64px; text-align: center; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: oklch(62% 0.008 80); }
+.ba-before .ba-ph { left: 0; }
+.ba-after .ba-ph { right: 0; }
 .ba-after { background: var(--color-panel); clip-path: inset(0 0 0 calc(var(--pos) * 1%)); }
 .ba-empty { position: absolute; left: 50%; bottom: calc(var(--iy) + 28px); transform: translateX(-50%); width: max-content; max-width: 90%; padding: 8px 16px; border-radius: 999px; background: var(--color-white); font-size: 15px; color: var(--color-body); z-index: 2; pointer-events: none; text-align: center; }
 .ba-tag { position: absolute; top: calc(var(--iy) + 24px); z-index: 2; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; }
@@ -132,7 +135,7 @@ section { padding-block: var(--section) 0; }
 
 /* who: photo with floating chips */
 .who-stage { position: relative; margin: 64px auto 0; max-width: 960px; }
-.who-photo { aspect-ratio: 16 / 10; border-radius: var(--r-xl); background: var(--color-panel); display: grid; place-items: center; color: var(--color-muted); font-size: 15px; text-align: center; padding: 24px; }
+.who-photo { aspect-ratio: 16 / 8; border-radius: var(--r-xl); background: var(--color-panel); display: grid; place-items: center; color: var(--color-muted); font-size: 15px; text-align: center; padding: 24px; }
 .chips { position: absolute; inset: 0; pointer-events: none; }
 .chip { position: absolute; padding: 18px 24px; border-radius: var(--r-m); box-shadow: 0 12px 40px oklch(20% 0.006 80 / 0.12); text-align: left; }
 .chip small { display: block; font-size: 14px; font-weight: 600; opacity: 0.72; margin-bottom: 2px; }
@@ -165,6 +168,7 @@ section { padding-block: var(--section) 0; }
 .mock-big { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 2px 0 16px; color: var(--color-ink); }
 .mock-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--color-line); font-size: 16px; color: var(--color-ink-2); }
 .mock-row span:last-child { color: var(--color-body); }
+.mock-row .ok { color: var(--color-gold-ink); font-weight: 700; }
 .mock-pill { display: inline-block; margin-top: 12px; padding: 6px 12px; border-radius: 999px; background: var(--color-panel); font-size: 14px; font-weight: 600; color: var(--color-ink-2); }
 .mock-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
 .mock-thumbs span { aspect-ratio: 4 / 3; border-radius: 10px; background: var(--color-panel-2); display: grid; place-items: center; font-size: 14px; color: var(--color-body); }
@@ -215,7 +219,7 @@ section { padding-block: var(--section) 0; }
 .info { margin-top: 32px; padding-top: 24px; border-top: 1px solid oklch(32% 0.006 80); display: grid; gap: 10px; font-size: 16px; }
 .info div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
 .info dt { color: oklch(72% 0.006 80); }
-.info a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: oklch(55% 0.006 80); }
+.info a { display: inline-block; padding-block: 12px; margin-block: -12px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: oklch(55% 0.006 80); }
 
 .form { padding: 40px; border-radius: var(--r-xl); background: var(--color-panel); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .form h3 { grid-column: 1 / -1; }
@@ -255,8 +259,7 @@ section { padding-block: var(--section) 0; }
 .js .lines .ln > span { display: block; transform: translateY(110%); transition: transform 900ms var(--ease-out); transition-delay: calc(var(--n) * 80ms); }
 .js .lines.on .ln > span { transform: none; }
 .js h2.lines.up { opacity: 1; transform: none; }
-.hero .kicker, .hero-side > * { animation: fade-up 800ms var(--ease-out) both; }
-.hero .kicker { animation-delay: 0ms; }
+.hero-side > * { animation: fade-up 800ms var(--ease-out) both; }
 .hero-side > :nth-child(1) { animation-delay: 300ms; }
 .hero-side > :nth-child(2) { animation-delay: 400ms; }
 .hero-side > :nth-child(3) { animation-delay: 500ms; }
@@ -296,6 +299,8 @@ section { padding-block: var(--section) 0; }
 .js .step.on .mock > :nth-child(3) { transition-delay: 450ms; }
 .js .step.on .mock > :nth-child(4) { transition-delay: 570ms; }
 .js .step.on .mock > :nth-child(5) { transition-delay: 690ms; }
+.js .step.on .mock > :nth-child(6) { transition-delay: 810ms; }
+.js .step.on .mock > :nth-child(7) { transition-delay: 930ms; }
 
 /* scroll reveal */
 .js .up { opacity: 0; transform: translateY(32px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
@@ -314,6 +319,7 @@ section { padding-block: var(--section) 0; }
   .hero-top { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .ba-bleed { margin-top: 40px; }
   .ba { aspect-ratio: 4 / 3; }
+  .ba-ph { font-size: 22px; padding: 0 32px; }
   .split, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .split-head { position: static; }
   .steps { gap: 64px; }
@@ -324,22 +330,28 @@ section { padding-block: var(--section) 0; }
 
 @media (max-width: 640px) {
   :root { --section: 96px; --gutter: 20px; }
-  body { font-size: 17px; padding-bottom: 84px; }
+  body { font-size: 17px; }
+  .site-foot { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   h1 { font-size: 34px; }
-  h2 { font-size: 26px; }
+  h2 { font-size: 28px; }
+  .vows b { font-size: 20px; }
   h3 { font-size: 21px; }
   .nav-cta span { display: none; }
   .nav-cta { padding: 0; width: 44px; min-height: 44px; justify-content: center; }
   .actions .btn { flex: 1 1 100%; }
   .ba { aspect-ratio: 1 / 1; }
+  .ba-ph { font-size: 15px; padding: 0 40px 0 14px; }
+  .ba-after .ba-ph { padding: 0 14px 0 40px; }
   .ba-empty { font-size: 14px; bottom: calc(var(--iy) + 16px); }
   .ba-tag { top: calc(var(--iy) + 16px); } .ba-tag-l { left: calc(var(--ix) + 16px); } .ba-tag-r { right: calc(var(--ix) + 16px); }
-  .who-photo { aspect-ratio: 4 / 5; border-radius: var(--r-l); }
+  .who-photo { aspect-ratio: 4 / 3; border-radius: var(--r-l); }
+  .chips { position: static; display: grid; gap: 8px; margin-top: 12px; }
+  .chip { position: static; box-shadow: none; }
+  .chip-light { background: var(--color-panel); }
   .chip { padding: 14px 18px; }
   .chip b { font-size: 19px; }
   .flow { margin-top: 56px; }
   .flow li { font-size: 16px; padding: 12px 18px; }
-  .chip-a { left: 12px; top: 16px; } .chip-b { right: 12px; top: 40%; } .chip-c { left: 12px; bottom: 16px; }
   .talk { padding: 24px 16px; border-radius: var(--r-l); gap: 22px; }
   .bubble { font-size: 16px; padding: 14px 18px; max-width: 92%; }
   .pane { padding: 20px; min-height: 240px; border-radius: var(--r-m); }
@@ -354,7 +366,8 @@ section { padding-block: var(--section) 0; }
   .reach .c-actions { display: none; }
   .form { grid-template-columns: minmax(0, 1fr); }
   .form-foot .btn { width: 100%; }
-  .callbar { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: oklch(100% 0 0 / 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 -1px 0 var(--color-line); }
+  .callbar { transform: translateY(110%); transition: transform 320ms var(--ease-out); display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: oklch(100% 0 0 / 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 -1px 0 var(--color-line); }
+  .callbar.show { transform: none; }
   .callbar .btn { min-height: 52px; padding: 0 10px; font-size: 16px; border-radius: 14px; }
 }
 
@@ -403,11 +416,10 @@ section { padding-block: var(--section) 0; }
     <div class="wrap">
       <div class="hero-top">
         <div>
-          <p class="kicker">냉난방기 세척, 유지보수</p>
           <h1><span class="rv" style="--i:0"><span>건물 전체 냉난방기,</span></span><span class="rv" style="--i:1"><span><em class="gold">속까지</em> 분해해서 닦습니다</span></span></h1>
         </div>
         <div class="hero-side">
-          <p class="lead">학교, 관공서, 병원, 빌딩, 상가의 시스템 에어컨을 전국 어디든 찾아가 세척하고 관리합니다.</p>
+          <p class="lead">냉난방기 분해 세척과 유지보수를 합니다. 학교, 관공서, 병원, 빌딩, 상가의 시스템 에어컨을 전국 어디든 찾아갑니다.</p>
           <div class="actions">
             <a class="btn btn-fill" href="#contact"><svg aria-hidden="true"><use href="#i-doc"/></svg>견적 요청하기</a>
             <a class="btn btn-soft num" href="tel:0516231113"><svg aria-hidden="true"><use href="#i-phone"/></svg>051-623-1113</a>
@@ -417,9 +429,9 @@ section { padding-block: var(--section) 0; }
       </div>
 
       <div class="ba-bleed"><div class="ba" id="ba">
-        <div class="ba-side ba-before"></div>
-        <div class="ba-side ba-after"></div>
-        <p class="ba-empty">세척 전과 후, 같은 송풍팬 사진이 들어갈 자리</p>
+        <div class="ba-side ba-before"><span class="ba-ph">곰팡이 낀 송풍팬</span></div>
+        <div class="ba-side ba-after"><span class="ba-ph">세척 후 같은 송풍팬</span></div>
+        <p class="ba-empty">실제 현장 사진이 들어갈 자리</p>
         <span class="ba-tag ba-tag-l">세척 전</span><span class="ba-tag ba-tag-r">세척 후</span>
         <div class="ba-track"><div class="ba-handle" role="slider" tabindex="0" aria-label="세척 전후 비교" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div></div>
       </div></div>
@@ -494,7 +506,17 @@ section { padding-block: var(--section) 0; }
         <li class="step up">
           <h3>한 대씩 분해해서 닦습니다</h3>
           <p>패널, 필터, 송풍팬, 드레인판을 떼어내고 열교환기까지 세척한 뒤 말리고 살균합니다.</p>
-          <div class="pane"><p class="photo-slot">분해 세척 현장 사진 자리</p></div>
+          <div class="pane" aria-hidden="true">
+            <div class="mock">
+              <p class="mock-title">분해 세척 항목</p>
+              <p class="mock-big">천장형 4way 1대</p>
+              <div class="mock-row"><span>전면 패널, 필터</span><span class="ok">세척</span></div>
+              <div class="mock-row"><span>송풍팬</span><span class="ok">분리 세척</span></div>
+              <div class="mock-row"><span>드레인판</span><span class="ok">분리 세척</span></div>
+              <div class="mock-row"><span>열교환기</span><span class="ok">약품 세척</span></div>
+              <span class="mock-pill">건조, 살균 후 조립</span>
+            </div>
+          </div>
         </li>
         <li class="step up">
           <h3>켜 보고, 사진으로 보고드립니다</h3>
@@ -516,9 +538,9 @@ section { padding-block: var(--section) 0; }
     <div class="wrap">
       <h2 class="center up">맡기시기 전에 알아 두실 것</h2>
       <ul class="vows">
-        <li class="up"><b>전국 어디든 갑니다</b><p>현장이 있는 곳이면 지역을 가리지 않습니다. 멀어도 일정만 맞으면 갑니다.</p></li>
+        <li class="up"><b>제출용 견적서를 드립니다</b><p>대수와 기종별로 나눈 견적서를 기관, 업체 양식에 맞춰 드립니다.</p></li>
         <li class="up"><b>대수별로 사진을 남깁니다</b><p>어느 기기를 어떻게 닦았는지 담당자분이 확인하실 수 있게 정리합니다.</p></li>
-        <li class="up"><b>켜 보고 나옵니다</b><p>조립 후 바람, 온도, 소리를 한 대씩 확인하고 마칩니다.</p></li>
+        <li class="up"><b>정기 관리도 맡습니다</b><p>한 번 세척으로 끝내지 않고 철마다 점검과 세척 일정을 잡아 드립니다.</p></li>
         <li class="up"><b><span class="ph">○개월</span> 안에 다시 봐 드립니다</b><p>같은 증상이 다시 생기면 연락 주세요.</p></li>
       </ul>
     </div>
@@ -647,6 +669,12 @@ section { padding-block: var(--section) 0; }
   });
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  (() => {
+    const bar = document.querySelector('.callbar'), hero = document.querySelector('.hero .actions');
+    if (!bar || !hero || !('IntersectionObserver' in window)) { bar && bar.classList.add('show'); return; }
+    new IntersectionObserver(([en]) => bar.classList.toggle('show', !en.isIntersecting && en.boundingClientRect.top < 0)).observe(hero);
+  })();
 
   // split h2 into lines for the slide-up
   document.querySelectorAll('h2.up').forEach((h) => {
