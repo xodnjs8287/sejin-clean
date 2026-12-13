@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
 <style>
 /* hallmark v2.0.0 · custom (brand: navy oval logo, white type (recoloured from the gold business card)) · layout reference: toss service page (white, big type, rounded panels, sticky split) · audience: facility managers, institutions, nationwide · job: call, quote request · signature: full-width before/after slider under the hero */
 
@@ -40,7 +40,7 @@
   --r-m: 20px;
   --container: 1224px;
   --gutter: 24px;
-  --section: 160px;
+  --section: 128px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -67,8 +67,8 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 /* logo */
 .logo-oval { fill: var(--color-accent); }
 .logo-ring { fill: none; stroke: oklch(100% 0 0 / 0.45); stroke-width: 1.2; }
-.logo-text { fill: var(--color-white); font-family: var(--font-logo); font-weight: 500; font-size: 40px; letter-spacing: -0.02em; }
-.logo-text .ko { font-family: var(--font-body); font-weight: 800; font-size: 42px; letter-spacing: -0.04em; }
+.logo-text { fill: var(--color-white); font-family: var(--font-logo); font-weight: 600; font-size: 40px; letter-spacing: -0.02em; }
+.logo-text .ko { font-family: var(--font-body); font-weight: 700; font-size: 42px; letter-spacing: -0.03em; }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 24px; border-radius: 14px; border: 0; font-size: 17px; font-weight: 700; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out); }
@@ -139,8 +139,8 @@ section { padding-block: var(--section) 0; }
 .ba-after { background: var(--color-panel); transform: translate3d(-50%, 0, 0); will-change: transform; }
 .ba-empty { position: absolute; left: 50%; bottom: calc(var(--iy) + 28px); transform: translateX(-50%); width: max-content; max-width: 90%; padding: 8px 16px; border-radius: 999px; background: var(--color-white); font-size: 15px; color: var(--color-body); z-index: 2; pointer-events: none; text-align: center; }
 .ba-tag { position: absolute; top: calc(var(--iy) + 24px); z-index: 2; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; }
-.ba-tag-l { left: calc(var(--ix) + 24px); background: var(--color-fill); color: var(--color-white); }
-.ba-tag-r { right: calc(var(--ix) + 24px); background: var(--color-white); color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-line); }
+.ba-tag-l { left: calc(var(--ix) + 24px); background: var(--color-white); color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-line); }
+.ba-tag-r { right: calc(var(--ix) + 24px); background: var(--color-fill); color: var(--color-white); }
 .ba-track { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; transform: translate3d(50%, 0, 0); will-change: transform; z-index: 1; pointer-events: none; }
 .ba-track::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--color-white); }
 .ba-handle { position: absolute; top: 50%; left: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: var(--color-white); color: var(--color-ink); display: grid; place-items: center; box-shadow: 0 6px 24px oklch(20% 0.006 250 / 0.16); pointer-events: auto; transition: transform 160ms var(--ease-out); }
@@ -165,7 +165,7 @@ section { padding-block: var(--section) 0; }
 .chip-c { left: 8%; bottom: -36px; }
 
 /* concerns: chat bubbles in a panel */
-.talk { margin: 64px auto 0; max-width: 960px; padding: 56px; border-radius: var(--r-xl); background: var(--color-panel); display: grid; gap: 28px; text-align: left; }
+.talk { margin: 48px auto 0; max-width: 960px; padding: 56px; border-radius: var(--r-xl); background: var(--color-panel); display: grid; gap: 28px; text-align: left; }
 .talk-row { display: grid; gap: 12px; }
 .bubble { max-width: 520px; padding: 16px 22px; border-radius: 22px; font-size: 18px; line-height: 1.55; }
 .bubble.q { justify-self: start; background: var(--color-white); color: var(--color-ink); border-bottom-left-radius: 6px; font-weight: 600; }
@@ -176,9 +176,9 @@ section { padding-block: var(--section) 0; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
 .split-head { position: sticky; top: 120px; align-self: start; }
 .split-head .lead { margin-top: 20px; max-width: 420px; }
-.steps { display: grid; gap: 96px; }
+.steps { display: grid; gap: 72px; }
 .step h3 { margin-bottom: 8px; }
-.step p { color: var(--color-body); }
+.step p { color: var(--color-body); max-width: 440px; }
 .pane { margin-top: 24px; }
 .pane .photo-slot { color: var(--color-muted); font-size: 15px; text-align: center; }
 .mock { width: min(100%, 440px); background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--r-m); padding: 28px; }
@@ -192,8 +192,8 @@ section { padding-block: var(--section) 0; }
 .mock-thumbs span { aspect-ratio: 4 / 3; border-radius: 10px; background: var(--color-panel-2); display: grid; place-items: center; font-size: 14px; color: var(--color-body); }
 
 /* promises */
-.vows { margin: 64px auto 0; max-width: 960px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.vows li { padding: 40px; border-radius: var(--r-l); background: var(--color-panel); }
+.vows { margin: 48px auto 0; max-width: 960px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; }
+.vows li { padding-top: 24px; border-top: 2px solid var(--color-ink); }
 .vows b { display: block; font-size: 24px; line-height: 1.35; letter-spacing: -0.02em; color: var(--color-ink); margin-bottom: 12px; }
 .vows p { font-size: 17px; color: var(--color-body); }
 
@@ -208,7 +208,7 @@ section { padding-block: var(--section) 0; }
 .price-notes b { color: var(--color-ink-2); margin-right: 8px; }
 
 /* cases */
-.cards { margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.cards { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .card .thumb { aspect-ratio: 4 / 3; border-radius: var(--r-l); background: var(--color-panel); display: grid; place-items: center; color: var(--color-muted); font-size: 15px; }
 .card small { display: block; margin-top: 20px; font-size: 15px; color: var(--color-muted); font-weight: 600; }
 .card h3 { font-size: 22px; margin-top: 4px; }
@@ -217,7 +217,7 @@ section { padding-block: var(--section) 0; }
 
 /* contact */
 .contact { padding-bottom: var(--section); }
-.contact-grid { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
+.contact-grid { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
 .reach { position: sticky; top: 96px; padding: 40px; border-radius: var(--r-xl); background: var(--color-fill); color: var(--color-white); }
 .reach small { display: block; font-size: 15px; color: oklch(84% 0.035 252); }
 .reach .big { display: block; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0; }
@@ -317,7 +317,7 @@ section { padding-block: var(--section) 0; }
 
 /* statement: words fill in as it scrolls through */
 .say { padding-block: 40px 0; }
-.say-text { max-width: 980px; margin-inline: auto; font-size: 44px; line-height: 1.42; font-weight: 700; letter-spacing: -0.025em; color: var(--color-ink); word-break: keep-all; text-wrap: balance; }
+.say-text { max-width: 820px; margin-inline: auto; font-size: 32px; line-height: 1.5; font-weight: 700; letter-spacing: -0.025em; color: var(--color-ink); word-break: keep-all; text-wrap: balance; }
 .js .say-text .w { color: oklch(88% 0.006 250); transition: color 260ms var(--ease-out); }
 .js .say-text .w.lit { color: var(--color-ink); }
 
@@ -330,6 +330,40 @@ section { padding-block: var(--section) 0; }
 .step::before { content: ""; position: absolute; left: -40px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-white); box-shadow: inset 0 0 0 2px var(--color-line); transition: box-shadow 300ms var(--ease-out), background 300ms var(--ease-out); z-index: 1; }
 .step.hit::before { background: var(--color-fill); box-shadow: inset 0 0 0 2px var(--color-fill), 0 0 0 5px oklch(34% 0.09 254 / 0.12); }
 
+
+/* more entrances, each tied to what the block is */
+.js .lead.up { transition-delay: 120ms; }
+/* promises: the rule draws across, then the words rise */
+.vows li { border-top: 0; position: relative; }
+.vows li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--color-ink); transform-origin: left; }
+.js .vows li.up { opacity: 1; transform: none; }
+.js .vows li.up::before { transform: scaleX(0); transition: transform 800ms var(--ease-out); }
+.js .vows li.up > * { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+.js .vows li.up.on::before { transform: none; }
+.js .vows li.up.on > * { opacity: 1; transform: none; }
+.js .vows li.up.on b { transition-delay: 250ms; } .js .vows li.up.on p { transition-delay: 340ms; }
+.js .vows li.up:nth-child(2), .js .vows li.up:nth-child(2)::before { transition-delay: 120ms; }
+.js .vows li.up:nth-child(2).on b { transition-delay: 370ms; } .js .vows li.up:nth-child(2).on p { transition-delay: 460ms; }
+.js .vows li.up:nth-child(4)::before { transition-delay: 120ms; }
+.js .vows li.up:nth-child(4).on b { transition-delay: 370ms; } .js .vows li.up:nth-child(4).on p { transition-delay: 460ms; }
+/* price: rows come in one after another */
+.js .price.up .price-row { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+.js .price.up.on .price-row { opacity: 1; transform: none; }
+.js .price.up.on .price-row:nth-child(2) { transition-delay: 90ms; }
+.js .price.up.on .price-row:nth-child(3) { transition-delay: 180ms; }
+.js .price.up.on .price-row:nth-child(4) { transition-delay: 270ms; }
+/* photos open from the bottom like a blind going up, cards follow each other */
+.js .card.up:nth-child(2) { transition-delay: 120ms; } .js .card.up:nth-child(3) { transition-delay: 240ms; }
+.js .card.up .thumb, .js .who-stage.up .who-photo { clip-path: inset(100% 0 0 0 round var(--r-l)); transition: clip-path 1000ms var(--ease-out); }
+.js .card.up.on .thumb { clip-path: inset(0 0 0 0 round var(--r-l)); transition-delay: inherit; }
+.js .who-stage.up .who-photo { clip-path: inset(100% 0 0 0 round var(--r-xl)); }
+.js .who-stage.up.on .who-photo { clip-path: inset(0 0 0 0 round var(--r-xl)); }
+/* contact: card, then the form */
+.js .form.up { transition-delay: 120ms; }
+/* buttons: the icon nudges toward where the button goes */
+.btn svg, .nav-cta svg { transition: transform 200ms var(--ease-out); }
+.btn:hover svg, .nav-cta:hover svg { transform: translateX(2px); }
+
 /* scroll reveal */
 .js .up { opacity: 0; transform: translateY(32px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
 .js .up.on { opacity: 1; transform: none; }
@@ -339,7 +373,7 @@ section { padding-block: var(--section) 0; }
 }
 
 @media (max-width: 900px) {
-  .say-text { font-size: 32px; }
+  .say-text { font-size: 28px; }
   :root { --section: 112px; }
   .nav ul:not(.m-menu ul) { display: none; }
   .menu-btn { display: grid; }
@@ -361,7 +395,7 @@ section { padding-block: var(--section) 0; }
 
 @media (max-width: 640px) {
   .say { padding-block: 24px 0; }
-  .say-text { font-size: 24px; line-height: 1.5; }
+  .say-text { font-size: 22px; line-height: 1.55; }
   .steps { padding-left: 32px; }
   .step::before { left: -32px; width: 14px; height: 14px; top: 5px; }
   .steps::before, .steps-bar { left: 6px; }
@@ -371,6 +405,7 @@ section { padding-block: var(--section) 0; }
   h1 { font-size: 32px; }
   h2 { font-size: 28px; }
   .vows b { font-size: 20px; }
+  .more { text-align: left; }
   h3 { font-size: 20px; }
   .nav-cta span { display: none; }
   .nav-cta { padding: 0; width: 44px; min-height: 44px; justify-content: center; }
@@ -391,7 +426,8 @@ section { padding-block: var(--section) 0; }
   .bubble { font-size: 16px; padding: 12px 16px; max-width: 92%; }
   .mock { padding: 20px; }
   .vows { grid-template-columns: minmax(0, 1fr); }
-  .vows li { padding: 28px 24px; }
+  .vows { gap: 32px; }
+  .vows li { padding-top: 20px; }
   .price { padding: 8px 24px; border-radius: var(--r-l); }
   .price-row { padding: 24px 0; }
   .price-notes { padding-inline: 24px; }
@@ -825,6 +861,31 @@ section { padding-block: var(--section) 0; }
       if (want < 0 || want > 100) { ba.classList.add('settle'); set(Math.min(100, Math.max(0, want))); }
     };
     ba.addEventListener('pointerup', end); ba.addEventListener('pointercancel', end);
+    // once, when the slider is first in view: swing the handle so it reads as draggable
+    let touched = false;
+    ba.addEventListener('pointerdown', () => { touched = true; }, { capture: true });
+    handle.addEventListener('keydown', () => { touched = true; }, { capture: true });
+    if (!calm && 'IntersectionObserver' in window) {
+      const hint = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return; hint.disconnect();
+        setTimeout(() => {
+          if (touched) return;
+          const keys = [[0, 50], [550, 36], [1150, 62], [1650, 50]];
+          const t0 = performance.now();
+          const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+          const step = (now) => {
+            if (touched) return;
+            const t = now - t0; let i = 1; while (i < keys.length - 1 && t > keys[i][0]) i++;
+            const [ta, va] = keys[i - 1], [tb, vb] = keys[i];
+            const k = Math.min(1, Math.max(0, (t - ta) / (tb - ta)));
+            set(va + (vb - va) * ease(k));
+            if (t < keys[keys.length - 1][0]) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }, 500);
+      }, { threshold: 0.6 });
+      hint.observe(ba);
+    }
     handle.addEventListener('keydown', (e) => {
       const step = e.shiftKey ? 10 : 2;
       if (e.key === 'ArrowLeft') { ba.classList.add('settle'); set(Math.max(0, want - step)); e.preventDefault(); }
