@@ -472,11 +472,18 @@ section { padding-block: var(--section) 0; }
 }
 
 @media (min-width: 901px) { .m-menu { display: none !important; } }
+/* reduce motion (often switched on by phone power-saving modes): no travel, no loops,
+   but things still fade in and colours still change, so the page does not feel dead */
+@keyframes fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
   .flow-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .flow ul[aria-hidden] { display: none; } .flow ul { flex-wrap: wrap; justify-content: center; } .flow { mask-image: none; -webkit-mask-image: none; }
-  .js .lines .ln > span, .js .talk .bubble, .js .who-stage .chip, .js .step .mock > * { opacity: 1 !important; transform: none !important; }
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .js .up { opacity: 1; transform: none; }
+  *, *::before, *::after { transition-property: opacity, color, background-color, border-color, box-shadow !important; }
+  .hero h1 .rv > span, .hero-side > *, .m-menu, .m-menu li, .m-menu .btn, .status:not(:empty), .done.in { animation-name: fade !important; }
+  .typing i, .field .bad { animation: none !important; }
+  .js .up, .js .lines .ln > span, .js .who-stage .chip, .js .step .mock > *, .js .vows li.up > *, .js .vows li.up::before,
+  .js .price-box.up .price-row, .js .reach.up .reach-list li, .js .talk .bubble { transform: none !important; }
+  .js .card.up .thumb, .js .who-stage.up .who-photo { clip-path: none !important; }
 }
 </style>
 </head>
@@ -842,7 +849,6 @@ section { padding-block: var(--section) 0; }
   // chat plays once, like messages arriving
   const playTalk = (talk) => {
     const rows = [...talk.querySelectorAll('.talk-row')];
-    if (calm) { talk.querySelectorAll('.bubble').forEach((b) => b.classList.add('in')); return; }
     let t = 200;
     rows.forEach((row) => {
       const q = row.querySelector('.q'), a = row.querySelector('.a');
@@ -958,7 +964,6 @@ section { padding-block: var(--section) 0; }
       say.innerHTML = text.split(/(\s+)/).map((t) => /\s+/.test(t) ? t : '<span class="w" aria-hidden="true">' + t + '</span>').join('');
       words = [...say.querySelectorAll('.w')];
     }
-    if (calm) { words.forEach((w) => w.classList.add('lit')); items.forEach((i) => i.classList.add('hit')); if (bar) bar.style.transform = 'scaleY(1)'; return; }
     let lit = -1, ticking = false, lastBar = '';
     const update = () => {
       ticking = false;
