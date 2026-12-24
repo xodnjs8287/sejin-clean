@@ -454,7 +454,7 @@ section { padding-block: var(--section) 0; }
   .reach-list a { grid-template-columns: 60px minmax(0, 1fr) 20px; }
   .form { grid-template-columns: minmax(0, 1fr); }
   .form-foot .btn { width: 100%; }
-  .callbar { transform: translateY(110%); transition: transform 320ms var(--ease-out); display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.98); box-shadow: 0 -1px 0 var(--color-line); }
+  .callbar { transform: translateY(110%); transition: transform 320ms var(--ease-out); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.98); box-shadow: 0 -1px 0 var(--color-line); }
   .callbar.show { transform: none; }
   .callbar .btn { min-height: 52px; padding: 0 10px; font-size: 16px; border-radius: 14px; }
 }
@@ -788,3 +788,22 @@ h3, .card h3, .proc li h3, .faq summary { font-size: 22px; line-height: 1.4; let
 @media (max-width: 640px) { .gal-head { display: block; } .gal-head .go-link { margin-top: 4px; } .cards { margin-top: 20px; } }
 @media (min-width: 641px) and (max-width: 900px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
 @media (min-width: 1101px) { :root { --gutter: clamp(24px, 10vw - 100px, 72px); } }
+/* a computer has no text app: offer the request form there instead */
+@media (pointer: coarse) { .mouse-only { display: none !important; } }
+@media not all and (pointer: coarse) { .touch-only { display: none !important; } }
+/* map apps in their own colours; dark text, white on this green is too faint */
+.btn-naver { background: #03c75a; color: #111; }
+.btn-naver:hover { background: #02b551; }
+.btn-kakao { background: #fee500; color: #111; }
+.btn-kakao:hover { background: #f2da00; }
+.map-links { display: grid; grid-template-columns: 1fr 1fr; }
+.map-links .btn { padding-inline: 8px; }
+.place .rows a { color: var(--color-accent); }
+/* phones: the embedded map shows no pin there, so draw it at the centre; a tap opens the map app */
+.map-box { position: relative; display: grid; }
+.map-tap { position: absolute; inset: 0; border-radius: var(--r-l); }
+.map-tap svg { position: absolute; left: 50%; top: 50%; width: 36px; height: 47px; transform: translate(-50%, -100%); }
+@media (max-width: 640px) {
+  .place .rows > div { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 16px 0; }
+  .map { min-height: 280px; }
+}

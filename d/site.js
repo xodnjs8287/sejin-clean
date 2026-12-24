@@ -127,3 +127,8 @@ form.addEventListener('submit', (ev) => {
 
 form.addEventListener('input', (e) => { e.target.classList.remove('bad'); if (e.target.parentNode.contains(status)) status.textContent = ''; });
 });
+
+// text buttons open with a short form already typed in
+document.querySelectorAll('a[href="sms:01056999063"]').forEach((a) => {
+  a.href += '?&body=' + encodeURIComponent('[냉난방기 세척 문의]\n업체 이름: \n지역: \n기종: \n대수: \n(현장 사진을 같이 보내 주시면 견적이 빨라집니다)');
+});
