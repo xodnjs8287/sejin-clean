@@ -24,29 +24,6 @@ document.querySelectorAll('h2.up').forEach((h) => {
   h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map((l, n) => `<span class="ln" style="--n:${n}"><span>${l}</span></span>`).join('');
 });
 
-// before/after: starts as a rounded card, opens to full width as it scrolls up
-(() => {
-  const ba = document.getElementById('ba'); if (!ba) return;
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const vw = document.documentElement.clientWidth, vh = innerHeight;
-    const gutter = vw <= 640 ? 20 : 24;
-    const startX = Math.max(gutter, (vw - 1224) / 2);
-    const r = ba.getBoundingClientRect();
-    // 0 at the top of the page, 1 once the card has scrolled up to just under the header
-    const startTop = r.top + scrollY, travel = Math.max(200, startTop - 80);
-    let p = calm ? 0 : Math.min(1, Math.max(0, scrollY / travel));
-    p = 1 - Math.pow(1 - p, 3);
-    const key = p.toFixed(3); if (key === ba._last) return; ba._last = key;
-    ba.style.setProperty('--ix', (startX * (1 - p)).toFixed(1) + 'px');
-    ba.style.setProperty('--iy', (r.height * 0.04 * (1 - p)).toFixed(1) + 'px');
-    ba.style.setProperty('--ir', ((vw <= 640 ? 28 : 40) * (1 - p)).toFixed(1) + 'px');
-  };
-  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); update();
-})();
-
 (() => {
   const els = document.querySelectorAll('.up');
   if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('on')); return; }
@@ -118,16 +95,6 @@ document.querySelectorAll('h2.up').forEach((h) => {
   const nav = document.querySelector('.nav'); let on = null;
   const f = () => { const v = scrollY > 8; if (v !== on) { nav.classList.toggle('scrolled', v); on = v; } };
   addEventListener('scroll', f, { passive: true }); f();
-})();
-
-// case strip: arrows move one card and switch off at each end
-(() => {
-  const strip = document.querySelector('.gal-strip'); if (!strip) return;
-  const [prev, next] = document.querySelectorAll('.gal-nav button');
-  const sync = () => { prev.disabled = strip.scrollLeft < 8; next.disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 8; };
-  [prev, next].forEach((b) => b.addEventListener('click', () =>
-    strip.scrollBy({ left: b.dataset.dir * (strip.querySelector('.card').offsetWidth + 16), behavior: calm ? 'auto' : 'smooth' })));
-  strip.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
 })();
 
 // forms: the quote request (type and count can arrive as ?type=&qty=) and the question post
