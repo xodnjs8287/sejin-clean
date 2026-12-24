@@ -521,7 +521,7 @@ h2, h3, .lead, .proc p, .svc-card p { text-wrap: balance; }
 .svc-card:hover { border-color: var(--color-fill); }
 .svc-card svg { width: 80px; height: 80px; margin-bottom: 20px; color: var(--color-fill); }
 .svc-card p { margin: 8px 0 24px; font-size: 16px; color: var(--color-body); }
-.svc-card span { margin-top: auto; font-size: 15px; font-weight: 700; color: var(--color-accent); }
+.svc-card > span { margin-top: auto; font-size: 15px; font-weight: 700; color: var(--color-accent); }
 
 .gal-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .gal-head .lead { margin-top: 8px; }
@@ -599,7 +599,7 @@ h2, h3, .lead, .proc p, .svc-card p { text-wrap: balance; }
 body, .btn { font-size: 18px; }
 .lead, .faq details p { font-size: 20px; }
 .kick, .svc-card p, .proc li p, .reach-list .v, .field input, .field select, .field textarea, .quick .field select { font-size: 18px; }
-.nav ul a, .nav-cta, .svc-card span, .card small, .field label, .quick .field label, .status, .form-foot small, .done p, .reach-list .k, .reach-name { font-size: 17px; }
+.nav ul a, .nav-cta, .svc-card > span, .card small, .field label, .quick .field label, .status, .form-foot small, .done p, .reach-list .k, .reach-name { font-size: 17px; }
 .hint, .opt, .ba-tag, .ba-empty, .card .thumb, .site-foot { font-size: 16px; }
 .m-menu ul a { font-size: 22px; }
 .faq summary { font-size: 22px; }
@@ -614,7 +614,7 @@ body, .btn { font-size: 18px; }
 @media (max-width: 640px) {
   .lead, .faq details p { font-size: 18px; }
   .faq summary { font-size: 20px; }
-  .svc-card p, .svc-card span { font-size: 16px; }
+  .svc-card p, .svc-card > span { font-size: 16px; }
   .hero .actions { grid-template-columns: minmax(0, 1fr); }
   .hero .actions .call { gap: 14px; padding: 16px 20px; }
   .hero .actions .btn-soft { font-size: 18px; }
@@ -628,25 +628,24 @@ body, .btn { font-size: 18px; }
 .status { white-space: pre-line; }
 .svc .lead { max-width: none; }
 
-/* colour: vivid cobalt for actions, clear sky behind the hero; the logo keeps its navy */
+/* colour: the logo navy for actions, teal for accents, pale aqua behind */
 :root {
-  --color-fill: oklch(51% 0.225 262);
-  --color-fill-hover: oklch(45% 0.21 262);
-  --color-accent: oklch(51% 0.225 262);
-  --color-accent-light: oklch(95% 0.03 240);
-  --color-focus: oklch(62% 0.19 255);
-  --color-ink: oklch(20% 0.03 265);
-  --color-panel: oklch(97% 0.008 255);
-  --color-panel-2: oklch(94% 0.016 255);
+  --color-fill: oklch(34% 0.09 254);
+  --color-fill-hover: oklch(28% 0.08 254);
+  --color-accent: oklch(47% 0.09 205);
+  --color-accent-light: oklch(92% 0.04 205);
+  --color-focus: oklch(55% 0.11 205);
+  --color-ink: oklch(20% 0.03 254);
+  --color-panel: oklch(97% 0.008 220);
+  --color-panel-2: oklch(94% 0.016 220);
 }
 .logo-oval { fill: oklch(34% 0.09 254); }
 .xp { color: var(--color-fill); }
-.hero { background: radial-gradient(55% 75% at 78% 30%, oklch(89% 0.075 215), transparent), radial-gradient(50% 70% at 15% 0%, oklch(92% 0.05 275), transparent), linear-gradient(180deg, oklch(95% 0.025 245), oklch(99% 0.005 245)); }
-.hero .call { box-shadow: 0 12px 28px oklch(51% 0.225 262 / 0.28); }
-.contact { background: var(--color-fill); }
-.contact .center h2, .contact .center .kick { color: var(--color-white); }
+.field input::placeholder, .field textarea::placeholder { color: oklch(51% 0.01 254); }
+.hero { background: linear-gradient(180deg, oklch(94% 0.028 215), oklch(98.5% 0.007 215)); }
+.contact { background: oklch(96% 0.018 215); }
 .contact .reach, .contact .form { border-color: transparent; }
-.site-foot { background: oklch(20% 0.04 265); }
+.site-foot { background: oklch(27% 0.07 254); }
 </style>
 </head>
 <body>
