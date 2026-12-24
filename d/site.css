@@ -51,7 +51,7 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 .slot { display: inline-block; padding: 0 8px; border: 1px dashed var(--color-accent); border-radius: 999px; color: var(--color-accent); font-size: max(14px, 0.85em); font-weight: 600; line-height: 1.6; white-space: nowrap; }
 
 /* logo */
-.logo-oval { fill: var(--color-accent); }
+.logo-oval { fill: var(--color-fill); }
 .logo-ring { fill: none; stroke: rgba(255, 255, 255, 0.45); stroke-width: 1.2; }
 .logo-text { fill: var(--color-white); font-family: var(--font-logo); font-weight: 600; font-size: 40px; letter-spacing: -0.02em; }
 .logo-text .ko { font-family: var(--font-body); font-weight: 700; font-size: 42px; letter-spacing: -0.03em; }
@@ -442,7 +442,6 @@ body, .btn { font-size: 18px; }
   --color-panel: #f3f5f9;
   --color-panel-2: #e5e9f0;
 }
-.logo-oval { fill: #103865; }
 .xp { color: var(--color-fill); }
 .field input::placeholder, .field textarea::placeholder { color: #62666c; }
 .hero { background: var(--color-panel); }
