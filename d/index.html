@@ -628,24 +628,29 @@ body, .btn { font-size: 18px; }
 .status { white-space: pre-line; }
 .svc .lead { max-width: none; }
 
-/* colour: the logo navy for actions, teal for accents, pale aqua behind */
+/* colour, roughly 60/30/10: white and pale sky, logo navy, orange only on the call and quote buttons */
 :root {
   --color-fill: oklch(34% 0.09 254);
   --color-fill-hover: oklch(28% 0.08 254);
-  --color-accent: oklch(47% 0.09 205);
-  --color-accent-light: oklch(92% 0.04 205);
-  --color-focus: oklch(55% 0.11 205);
-  --color-ink: oklch(20% 0.03 254);
-  --color-panel: oklch(97% 0.008 220);
-  --color-panel-2: oklch(94% 0.016 220);
+  --color-accent: oklch(45% 0.12 253);
+  --color-accent-light: oklch(92% 0.03 250);
+  --color-focus: oklch(55% 0.14 252);
+  --color-ink: #14213d;
+  --color-panel: #f1f6f9;
+  --color-panel-2: #e2ebf1;
+  --color-cta: #fca311;
+  --color-cta-hover: #f09300;
 }
 .logo-oval { fill: oklch(34% 0.09 254); }
 .xp { color: var(--color-fill); }
 .field input::placeholder, .field textarea::placeholder { color: oklch(51% 0.01 254); }
-.hero { background: linear-gradient(180deg, oklch(94% 0.028 215), oklch(98.5% 0.007 215)); }
-.contact { background: oklch(96% 0.018 215); }
+.btn-fill, .btn-fill:hover, .hero .call small { color: var(--color-ink); }
+.btn-fill { background: var(--color-cta); }
+.btn-fill:hover { background: var(--color-cta-hover); }
+.hero { background: linear-gradient(180deg, #e4eff6, #fff); }
+.contact { background: #f1f6f9; }
 .contact .reach, .contact .form { border-color: transparent; }
-.site-foot { background: oklch(27% 0.07 254); }
+.site-foot { background: #14213d; }
 </style>
 </head>
 <body>
