@@ -486,14 +486,27 @@ section { padding-block: var(--section) 0; }
   .js .card.up .thumb, .js .who-stage.up .who-photo { clip-path: none !important; }
 }
 
-/* option d: layout after the reference the client sent (corner panel, service cards, photo strip, process card) */
+html { scroll-padding-top: 64px; }
+.nav:not(.scrolled) .nav-cta, .nav:not(.scrolled) .menu-btn { background: var(--color-white); }
+/* option d: exploded unit beside the headline, quick quote bar under both */
 .nav { background: transparent; margin-bottom: -64px; transition: background-color 240ms var(--ease-out), box-shadow 240ms var(--ease-out); }
 .nav.scrolled, .nav:has([aria-expanded="true"]) { background: var(--color-white); }
-h2 { text-wrap: balance; }
+h2, h3, .lead, .proc p, .svc-card p { text-wrap: balance; }
 .kick { margin-bottom: 8px; font-size: 17px; font-weight: 700; color: var(--color-accent); }
 
-.hero { position: relative; min-height: min(100svh, 860px); padding: 0; overflow: hidden; background: linear-gradient(180deg, oklch(89% 0.045 245), oklch(96% 0.018 245)); }
-.hero-art { position: absolute; top: 88px; right: max(24px, calc(50vw - 612px)); bottom: 32px; width: min(44vw, 640px); }
+.hero { padding: 104px 0 56px; background: linear-gradient(180deg, oklch(93% 0.03 245), oklch(98% 0.008 245)); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.hero h1 { font-size: 58px; }
+.hero .btn-soft { background: var(--color-white); }
+.hero .btn-soft:hover { background: var(--color-panel-2); }
+.hero .lead { margin: 20px 0 32px; max-width: 520px; }
+.hero-art { height: min(56svh, 500px); }
+.quick { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 16px; align-items: center; margin-top: 40px; padding: 20px 20px 20px 32px; border-radius: var(--r-l); background: var(--color-white); box-shadow: 0 12px 40px oklch(30% 0.04 250 / 0.1); }
+.quick-t { margin-right: 24px; font-size: 20px; font-weight: 700; line-height: 1.4; }
+.quick .field { gap: 4px; }
+.quick .field label { font-size: 14px; }
+.quick .field select { background-color: var(--color-panel); }
+.quick .btn { align-self: end; padding-inline: 32px; }
 .xp { width: 100%; height: 100%; display: block; overflow: visible; }
 .xp text { font: 700 19px var(--font-body); fill: var(--color-ink); }
 .ly { animation: ly 1100ms cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(400ms + (3 - var(--k)) * 90ms); }
@@ -501,24 +514,7 @@ h2 { text-wrap: balance; }
 .spin { animation: spin 6s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes ly { from { transform: translateY(var(--d)); } }
-.hero-panel { position: absolute; left: 0; bottom: 0; padding: 56px 72px 56px max(24px, calc(50vw - 612px)); border-top-right-radius: 140px; background: var(--color-fill); color: var(--color-white); }
-.hero-panel .kick { color: var(--color-accent-light); }
-.hero-panel h1 { font-size: 44px; color: inherit; }
-.hero-tel { display: flex; align-items: center; gap: 12px; width: max-content; min-height: 48px; margin-top: 16px; font-size: 40px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
-.hero-tel svg { width: 36px; height: 36px; }
-.hero-panel .hero-note { margin-top: 8px; color: var(--color-accent-light); }
-.hero-panel .hero-note a { color: inherit; }
-.hero-panel .actions { margin-top: 24px; }
-html { scroll-padding-top: 64px; }
-.nav:not(.scrolled) .nav-cta, .nav:not(.scrolled) .menu-btn { background: var(--color-white); }
-.btn-solid { border-radius: 999px; padding-inline: 32px; background: var(--color-white); color: var(--color-fill); }
-.btn-solid:hover { background: var(--color-panel-2); }
-:where(.hero-panel, .proc-side) a:focus-visible { outline-color: var(--color-white); }
-.btn-line { border: 1px solid currentColor; border-radius: 999px; padding-inline: 32px; color: var(--color-white); }
-.btn-line:hover { background: var(--color-white); color: var(--color-fill); }
-
-.svc { position: relative; padding-bottom: 72px; }
-.svc-grid::before { content: ""; position: absolute; z-index: -1; top: 72px; bottom: -72px; right: calc(50% - 50vw); left: max(calc(50% - 50vw), -128px); border-radius: 120px 0 0 120px; background: oklch(97% 0.012 245); }
+.svc { padding-top: 112px; }
 .svc .lead { margin-top: 12px; max-width: 520px; }
 .svc-grid { position: relative; margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .svc-card { height: 100%; display: flex; flex-direction: column; align-items: center; padding: 48px 24px 36px; text-align: center; border-radius: var(--r-l); background: var(--color-white); border: 2px solid transparent; box-shadow: 0 8px 32px oklch(30% 0.04 250 / 0.08); transition: border-color 160ms var(--ease-out); }
@@ -527,81 +523,77 @@ html { scroll-padding-top: 64px; }
 .svc-card p { margin: 8px 0 24px; font-size: 16px; color: var(--color-body); }
 .svc-card span { margin-top: auto; font-size: 15px; font-weight: 700; color: var(--color-accent); }
 
-.gal { margin-top: var(--section); padding: 0; background: var(--color-fill); }
-.gal-head { padding-block: 88px 64px; text-align: right; color: var(--color-white); }
-.gal-head .kick { color: var(--color-accent-light); }
-.gal-head h2 { color: inherit; }
-.gal-head .lead { margin-top: 8px; color: var(--color-accent-light); }
-.gal-sheet { margin-right: max(24px, calc(50vw - 612px)); padding: 32px 0 0; border-top-right-radius: 120px; background: var(--color-white); }
-.gal-nav { display: flex; justify-content: flex-end; gap: 8px; padding-right: 96px; }
+.gal-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.gal-head .lead { margin-top: 8px; }
+.gal-nav { display: flex; gap: 8px; }
 .gal-nav button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--color-panel); color: var(--color-accent); cursor: pointer; }
 .gal-nav button:hover { background: var(--color-panel-2); }
 .gal-nav svg { width: 20px; height: 20px; }
-.gal-strip { display: flex; gap: 16px; margin-top: 20px; padding-left: max(24px, calc(50vw - 612px)); scroll-padding-left: max(24px, calc(50vw - 612px)); padding-bottom: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.gal-strip { display: flex; gap: 16px; margin-top: 40px; padding-inline: max(var(--gutter), calc(50% - 612px)); scroll-padding-left: max(var(--gutter), calc(50% - 612px)); padding-bottom: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .gal-strip::-webkit-scrollbar { display: none; }
 .gal-strip .card { flex: 0 0 340px; scroll-snap-align: start; }
 
-.proc { margin-top: 48px; display: grid; grid-template-columns: 300px minmax(0, 1fr); overflow: hidden; border-radius: 100px 100px var(--r-l) var(--r-l); box-shadow: 0 8px 40px oklch(30% 0.04 250 / 0.1); }
-.proc-side { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; padding: 48px 40px; background: var(--color-fill); color: var(--color-white); }
-.proc-side p { font-size: 26px; line-height: 1.4; font-weight: 700; }
-.proc ol { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 48px; padding: 64px 72px 64px 56px; }
-.proc li b { display: block; margin-bottom: 4px; font-size: 16px; color: var(--color-accent); }
+.proc { margin-top: 64px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.proc li { position: relative; }
+.proc li::before { content: ""; position: absolute; top: 23px; left: 48px; right: -32px; height: 2px; background: var(--color-line); }
+.proc li:last-child::before { display: none; }
+.proc li b { position: relative; display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 24px; border-radius: 50%; background: var(--color-fill); color: var(--color-white); font-size: 18px; }
 .proc li h3 { font-size: 21px; margin-bottom: 8px; }
 .proc li p { font-size: 16px; color: var(--color-body); }
-
 .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; }
 .faq-list { border-top: 2px solid var(--color-ink); }
 .faq details { border-bottom: 1px solid var(--color-line); }
-.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 4px; font-size: 20px; font-weight: 700; line-height: 1.4; cursor: pointer; list-style: none; }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; font-size: 20px; font-weight: 700; line-height: 1.4; cursor: pointer; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary svg { flex: none; width: 24px; height: 24px; color: var(--color-accent); transition: transform 240ms var(--ease-out); }
 .faq details[open] summary svg { transform: rotate(180deg); }
-.faq details p { padding: 0 48px 28px 4px; color: var(--color-body); }
+.faq details p { padding: 0 48px 28px 0; color: var(--color-body); }
 .ba-sec .lead { margin-top: 12px; }
-.ba-sec .ba-bleed { margin-top: 48px; }
+.ba-sec .ba-bleed { width: 100%; margin: 48px 0 0; }
 .gal-nav button:disabled { opacity: 0.35; cursor: default; }
 
 .contact { margin-top: var(--section); padding-block: 96px var(--section); background: oklch(97% 0.012 245); }
-.contact .form { background: var(--color-white); }
+.contact .form { background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--r-l); }
 .contact .field input, .contact .field select, .contact .field textarea { background-color: var(--color-panel); }
 
-.site-foot { margin: 96px 0 0 max(0px, calc(50vw - 740px)); padding-left: 0; border-top-left-radius: 40px; background: oklch(42% 0.008 250); color: var(--color-white); }
+.site-foot { background: oklch(27% 0.03 254); color: var(--color-white); }
 .site-foot .slot { color: inherit; border-color: currentColor; }
 
 @media (max-width: 1100px) {
-  .svc-grid { grid-template-columns: 1fr 1fr; }
-  .proc { grid-template-columns: minmax(0, 1fr); border-radius: var(--r-xl); }
-  .proc-side { padding: 40px; }
-  .proc ol { padding: 40px; }
+  .hero h1 { font-size: 48px; }
+  .svc-grid, .proc { grid-template-columns: 1fr 1fr; }
+  .proc li::before { display: none; }
+  .quick { grid-template-columns: 1fr 1fr auto; padding: 24px; }
+  .quick-t { grid-column: 1 / -1; margin: 0; } .quick-t br { display: none; }
 }
-@media (max-width: 1000px) and (min-width: 901px) { .hero-art { right: 16px; width: calc(100vw - 580px); } }
 @media (max-width: 900px) {
-  .hero { min-height: 0; padding-top: 72px; }
-  .hero-art { position: static; width: min(100% - 40px, 400px); height: 320px; margin: 0 auto 24px; }
+  .hero { padding-top: 104px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero h1 { font-size: 44px; }
+  .hero-art { height: 320px; max-width: 400px; width: 100%; margin-inline: auto; }
   .faq { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .hero-panel { position: static; margin-right: 24px; padding: 40px 24px; border-top-right-radius: 88px; }
-  .hero-panel h1 { font-size: 34px; }
-  .hero-tel { font-size: 32px; }
 }
 @media (max-width: 640px) {
-  .hero-panel { padding-left: 20px; margin-right: 20px; }
-  .hero-panel h1 { font-size: 28px; }
-  .hero-tel { font-size: 28px; } .hero-tel svg { width: 28px; height: 28px; }
+  .hero { padding: 96px 0 40px; }
+  .hero h1 { font-size: 32px; }
+  .hero .lead { margin: 16px 0 24px; }
   .hero .actions .btn { gap: 6px; padding: 0 8px; font-size: 16px; }
-  .svc-grid::before { border-radius: 64px 0 0 0; }
+  .hero-art { height: 270px; }
+  .quick { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; padding: 20px; }
+  .quick .btn { grid-column: 1 / -1; }
+  .quick .field select { padding-inline: 12px 32px; background-position: right 10px center; font-size: 16px; }
+  .svc { padding-top: 80px; }
   .svc-grid { gap: 12px; }
   .svc-card { padding: 28px 12px 24px; } .svc-card svg { width: 60px; height: 60px; margin-bottom: 12px; }
   .svc-card p { font-size: 15px; margin-bottom: 16px; }
-  .gal-head { padding-block: 64px 40px; }
-  .gal-sheet { margin-right: 20px; border-top-right-radius: 72px; }
-  .gal-nav { padding-right: 48px; }
-  .gal-strip .card { flex-basis: 260px; }
-  .proc-side, .proc ol { padding: 32px 24px; }
-  .proc ol { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .gal-strip { margin-top: 28px; } .gal-strip .card { flex-basis: 260px; }
+  .proc { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 40px; }
+  .proc li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; }
+  .proc li b { grid-row: 1 / 3; width: 44px; height: 44px; margin: 0; }
   .contact { padding-top: 72px; }
 }
-@media (max-width: 359px) { .hero-panel h1 { font-size: 25px; } .hero .actions svg { display: none; } }
-@media (prefers-reduced-motion: reduce) { .ly { animation: none; } .spin { animation: none; } }
+@media (max-width: 359px) { .hero h1 { font-size: 26px; } .hero .actions svg { display: none; } .quick { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .ly, .spin { animation: none; } }
 </style>
 </head>
 <body>
@@ -638,14 +630,25 @@ html { scroll-padding-top: 64px; }
 <main id="top">
 
   <section class="hero">
-    <!-- 현장 사진을 받으면 이 그림 대신 화면을 채우는 사진을 넣습니다 -->
-    <div class="hero-art"><svg class="xp" viewBox="60 -30 520 540" role="img" aria-label="천장형 냉난방기를 패널, 드레인판, 송풍팬, 열교환기로 분해한 그림"><g class="ly" style="--k:0;--d:180px"><g transform="translate(0 70)"><polygon points="100.0,0.0 250.0,75.0 250.0,109.0 100.0,34.0" fill="oklch(88% 0.008 250)"/><polygon points="250.0,75.0 400.0,0.0 400.0,34.0 250.0,109.0" fill="oklch(91% 0.008 250)"/><polygon class="" points="250.0,-75.0 400.0,0.0 250.0,75.0 100.0,0.0" fill="oklch(95% 0.006 250)" stroke="oklch(86% 0.008 250)" stroke-width="1"/><polygon points="250,-50 350,0 250,50 150,0" fill="none" stroke="oklch(70% 0.03 250)" stroke-width="10" stroke-dasharray="2 3"/></g></g><g class="ly" style="--k:1;--d:60px"><g transform="translate(0 190)"><ellipse cx="250" cy="10" rx="104" ry="52" fill="oklch(90% 0.02 250)"/><ellipse cx="250" cy="0" rx="104" ry="52" fill="oklch(96% 0.01 250)" stroke="oklch(84% 0.02 250)"/><g transform="translate(250 0) scale(1 .5)"><g class="spin"><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(0)" fill="oklch(34% 0.09 254)" opacity="0.78"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(40)" fill="oklch(34% 0.09 254)" opacity="0.92"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(80)" fill="oklch(34% 0.09 254)" opacity="0.78"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(120)" fill="oklch(34% 0.09 254)" opacity="0.92"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(160)" fill="oklch(34% 0.09 254)" opacity="0.78"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(200)" fill="oklch(34% 0.09 254)" opacity="0.92"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(240)" fill="oklch(34% 0.09 254)" opacity="0.78"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(280)" fill="oklch(34% 0.09 254)" opacity="0.92"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(320)" fill="oklch(34% 0.09 254)" opacity="0.78"/><circle r="20" fill="white" stroke="oklch(34% 0.09 254)" stroke-width="4"/></g></g></g></g><g class="ly" style="--k:2;--d:-50px"><g transform="translate(0 300)"><polygon points="110.0,0.0 250.0,70.0 250.0,86.0 110.0,16.0" fill="oklch(88% 0.008 250)"/><polygon points="250.0,70.0 390.0,0.0 390.0,16.0 250.0,86.0" fill="oklch(91% 0.008 250)"/><polygon class="" points="250.0,-70.0 390.0,0.0 250.0,70.0 110.0,0.0" fill="oklch(97% 0.004 250)" stroke="oklch(86% 0.008 250)" stroke-width="1"/><polygon points="250,-46 342,0 250,46 158,0" fill="oklch(93% 0.006 250)"/></g></g><g class="ly" style="--k:3;--d:-160px"><g transform="translate(0 410)"><polygon points="85.0,0.0 250.0,82.5 250.0,94.5 85.0,12.0" fill="oklch(89% 0.006 250)"/><polygon points="250.0,82.5 415.0,0.0 415.0,12.0 250.0,94.5" fill="oklch(93% 0.006 250)"/><polygon class="" points="250.0,-82.5 415.0,0.0 250.0,82.5 85.0,0.0" fill="white" stroke="oklch(86% 0.008 250)" stroke-width="1"/><polygon points="250,-48 346,0 250,48 154,0" fill="oklch(96.5% 0.004 250)" stroke="oklch(86% 0.006 250)"/><line x1="170.0" y1="-8.0" x2="266.0" y2="40.0" stroke="oklch(86% 0.006 250)" stroke-width="1"/><line x1="186.0" y1="-16.0" x2="282.0" y2="32.0" stroke="oklch(86% 0.006 250)" stroke-width="1"/><line x1="202.0" y1="-24.0" x2="298.0" y2="24.0" stroke="oklch(86% 0.006 250)" stroke-width="1"/><line x1="218.0" y1="-32.0" x2="314.0" y2="16.0" stroke="oklch(86% 0.006 250)" stroke-width="1"/><line x1="234.0" y1="-40.0" x2="330.0" y2="7.999999999999998" stroke="oklch(86% 0.006 250)" stroke-width="1"/><line x1="110" y1="-6" x2="236" y2="-69" stroke="oklch(80% 0.008 250)" stroke-width="5" stroke-linecap="round"/><line x1="264" y1="-69" x2="390" y2="-6" stroke="oklch(80% 0.008 250)" stroke-width="5" stroke-linecap="round"/><line x1="390" y1="6" x2="264" y2="69" stroke="oklch(80% 0.008 250)" stroke-width="5" stroke-linecap="round"/><line x1="236" y1="69" x2="110" y2="6" stroke="oklch(80% 0.008 250)" stroke-width="5" stroke-linecap="round"/></g></g><g class="lb" style="--k:0"><line x1="425" y1="74" x2="455" y2="74" stroke="oklch(34% 0.09 254)" stroke-width="1.5"/><circle cx="425" cy="74" r="3.5" fill="oklch(34% 0.09 254)"/><text x="464" y="80">열교환기</text></g><g class="lb" style="--k:1"><line x1="425" y1="194" x2="455" y2="194" stroke="oklch(34% 0.09 254)" stroke-width="1.5"/><circle cx="425" cy="194" r="3.5" fill="oklch(34% 0.09 254)"/><text x="464" y="200">송풍팬</text></g><g class="lb" style="--k:2"><line x1="425" y1="304" x2="455" y2="304" stroke="oklch(34% 0.09 254)" stroke-width="1.5"/><circle cx="425" cy="304" r="3.5" fill="oklch(34% 0.09 254)"/><text x="464" y="310">드레인판</text></g><g class="lb" style="--k:3"><line x1="425" y1="414" x2="455" y2="414" stroke="oklch(34% 0.09 254)" stroke-width="1.5"/><circle cx="425" cy="414" r="3.5" fill="oklch(34% 0.09 254)"/><text x="464" y="420">패널</text></g></svg></div>
-    <div class="hero-panel">
-      <p class="kick">냉난방기 분해 세척, 전국 출장</p>
-      <h1>건물 전체 냉난방기,<br>속까지 분해해서 닦습니다</h1>
-      <a class="hero-tel num" href="tel:0516231113" aria-label="051-623-1113 전화 걸기"><svg aria-hidden="true"><use href="#i-phone"/></svg>051-623-1113</a>
-      <p class="hero-note">담당자 휴대폰 <a class="num" href="tel:01056999063">010-5699-9063</a></p>
-      <div class="actions"><a class="btn btn-solid" href="#quote"><svg aria-hidden="true"><use href="#i-doc"/></svg>견적 요청하기</a><a class="btn btn-line" href="sms:01056999063"><svg aria-hidden="true"><use href="#i-sms"/></svg>문자로 문의</a></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="kick">냉난방기 분해 세척, 전국 출장</p>
+          <h1>건물 전체 냉난방기,<br><span class="accent">속까지</span> 분해해서 닦습니다</h1>
+          <p class="lead">학교, 관공서, 병원, 빌딩, 상가처럼 시스템 에어컨이 많은 곳이라면 전국 어디든 찾아갑니다.</p>
+          <div class="actions">
+            <a class="btn btn-fill num" href="tel:0516231113" aria-label="051-623-1113 전화 걸기"><svg aria-hidden="true"><use href="#i-phone"/></svg>051-623-1113</a>
+            <a class="btn btn-soft" href="sms:01056999063"><svg aria-hidden="true"><use href="#i-sms"/></svg>문자로 문의</a>
+          </div>
+        </div>
+        <div class="hero-art"><svg class="xp" viewBox="60 -30 520 540" role="img" aria-label="천장형 냉난방기를 패널, 드레인판, 송풍팬, 열교환기로 분해한 그림"><g class="ly" style="--k:0;--d:180px"><g transform="translate(0 70)"><polygon points="100.0,0.0 250.0,75.0 250.0,109.0 100.0,34.0" fill="oklch(88% 0.008 250)"/><polygon points="250.0,75.0 400.0,0.0 400.0,34.0 250.0,109.0" fill="oklch(91% 0.008 250)"/><polygon class="" points="250.0,-75.0 400.0,0.0 250.0,75.0 100.0,0.0" fill="oklch(95% 0.006 250)" stroke="oklch(86% 0.008 250)" stroke-width="1"/><polygon points="250,-50 350,0 250,50 150,0" fill="none" stroke="oklch(70% 0.03 250)" stroke-width="10" stroke-dasharray="2 3"/></g></g><g class="ly" style="--k:1;--d:60px"><g transform="translate(0 190)"><ellipse cx="250" cy="10" rx="104" ry="52" fill="oklch(90% 0.02 250)"/><ellipse cx="250" cy="0" rx="104" ry="52" fill="oklch(96% 0.01 250)" stroke="oklch(84% 0.02 250)"/><g transform="translate(250 0) scale(1 .5)"><g class="spin"><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(0)" fill="oklch(34% 0.09 254)" opacity="0.78"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(40)" fill="oklch(34% 0.09 254)" opacity="0.92"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(80)" fill="oklch(34% 0.09 254)" opacity="0.78"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(120)" fill="oklch(34% 0.09 254)" opacity="0.92"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(160)" fill="oklch(34% 0.09 254)" opacity="0.78"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(200)" fill="oklch(34% 0.09 254)" opacity="0.92"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(240)" fill="oklch(34% 0.09 254)" opacity="0.78"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(280)" fill="oklch(34% 0.09 254)" opacity="0.92"/><path d="M0 0 C 18 -30, 52 -40, 78 -26 C 56 -14, 30 -4, 0 0Z" transform="rotate(320)" fill="oklch(34% 0.09 254)" opacity="0.78"/><circle r="20" fill="white" stroke="oklch(34% 0.09 254)" stroke-width="4"/></g></g></g></g><g class="ly" style="--k:2;--d:-50px"><g transform="translate(0 300)"><polygon points="110.0,0.0 250.0,70.0 250.0,86.0 110.0,16.0" fill="oklch(88% 0.008 250)"/><polygon points="250.0,70.0 390.0,0.0 390.0,16.0 250.0,86.0" fill="oklch(91% 0.008 250)"/><polygon class="" points="250.0,-70.0 390.0,0.0 250.0,70.0 110.0,0.0" fill="oklch(97% 0.004 250)" stroke="oklch(86% 0.008 250)" stroke-width="1"/><polygon points="250,-46 342,0 250,46 158,0" fill="oklch(93% 0.006 250)"/></g></g><g class="ly" style="--k:3;--d:-160px"><g transform="translate(0 410)"><polygon points="85.0,0.0 250.0,82.5 250.0,94.5 85.0,12.0" fill="oklch(89% 0.006 250)"/><polygon points="250.0,82.5 415.0,0.0 415.0,12.0 250.0,94.5" fill="oklch(93% 0.006 250)"/><polygon class="" points="250.0,-82.5 415.0,0.0 250.0,82.5 85.0,0.0" fill="white" stroke="oklch(86% 0.008 250)" stroke-width="1"/><polygon points="250,-48 346,0 250,48 154,0" fill="oklch(96.5% 0.004 250)" stroke="oklch(86% 0.006 250)"/><line x1="170.0" y1="-8.0" x2="266.0" y2="40.0" stroke="oklch(86% 0.006 250)" stroke-width="1"/><line x1="186.0" y1="-16.0" x2="282.0" y2="32.0" stroke="oklch(86% 0.006 250)" stroke-width="1"/><line x1="202.0" y1="-24.0" x2="298.0" y2="24.0" stroke="oklch(86% 0.006 250)" stroke-width="1"/><line x1="218.0" y1="-32.0" x2="314.0" y2="16.0" stroke="oklch(86% 0.006 250)" stroke-width="1"/><line x1="234.0" y1="-40.0" x2="330.0" y2="7.999999999999998" stroke="oklch(86% 0.006 250)" stroke-width="1"/><line x1="110" y1="-6" x2="236" y2="-69" stroke="oklch(80% 0.008 250)" stroke-width="5" stroke-linecap="round"/><line x1="264" y1="-69" x2="390" y2="-6" stroke="oklch(80% 0.008 250)" stroke-width="5" stroke-linecap="round"/><line x1="390" y1="6" x2="264" y2="69" stroke="oklch(80% 0.008 250)" stroke-width="5" stroke-linecap="round"/><line x1="236" y1="69" x2="110" y2="6" stroke="oklch(80% 0.008 250)" stroke-width="5" stroke-linecap="round"/></g></g><g class="lb" style="--k:0"><line x1="425" y1="74" x2="455" y2="74" stroke="oklch(34% 0.09 254)" stroke-width="1.5"/><circle cx="425" cy="74" r="3.5" fill="oklch(34% 0.09 254)"/><text x="464" y="80">열교환기</text></g><g class="lb" style="--k:1"><line x1="425" y1="194" x2="455" y2="194" stroke="oklch(34% 0.09 254)" stroke-width="1.5"/><circle cx="425" cy="194" r="3.5" fill="oklch(34% 0.09 254)"/><text x="464" y="200">송풍팬</text></g><g class="lb" style="--k:2"><line x1="425" y1="304" x2="455" y2="304" stroke="oklch(34% 0.09 254)" stroke-width="1.5"/><circle cx="425" cy="304" r="3.5" fill="oklch(34% 0.09 254)"/><text x="464" y="310">드레인판</text></g><g class="lb" style="--k:3"><line x1="425" y1="414" x2="455" y2="414" stroke="oklch(34% 0.09 254)" stroke-width="1.5"/><circle cx="425" cy="414" r="3.5" fill="oklch(34% 0.09 254)"/><text x="464" y="420">패널</text></g></svg></div>
+      </div>
+      <form class="quick" id="quick">
+        <p class="quick-t">기종과 대수부터 <br>골라 보세요</p>
+        <div class="field"><label for="q-type">주요 기종</label><select id="q-type"><option>천장형 (시스템)</option><option>스탠드</option><option>벽걸이</option><option>2in1 (스탠드+벽걸이)</option><option>여러 종류 섞여 있음</option><option>잘 모르겠어요</option></select></div>
+        <div class="field"><label for="q-qty">대략 대수</label><select id="q-qty"><option>1~5대</option><option>6~20대</option><option>21~50대</option><option>50대 넘음</option></select></div>
+        <button class="btn btn-fill" type="submit">견적 이어서 쓰기</button>
+      </form>
     </div>
   </section>
 
@@ -666,46 +669,39 @@ html { scroll-padding-top: 64px; }
   <section id="before-after" class="ba-sec">
     <div class="wrap">
       <div class="center"><p class="kick">세척 전후</p><h2 class="up">같은 부품, 닦기 전과 후</h2><p class="lead">가운데 손잡이를 좌우로 움직여 비교해 보세요.</p></div>
-      <div class="ba-bleed"><div class="ba" id="ba">
+    </div>
+    <div class="ba-bleed"><div class="ba" id="ba">
         <div class="ba-side ba-before"><span class="ba-ph">곰팡이 낀 송풍팬</span></div>
         <div class="ba-win"><div class="ba-side ba-after"><span class="ba-ph">세척 후 같은 송풍팬</span></div></div>
         <p class="ba-empty">실제 현장 사진이 들어갈 자리</p>
         <span class="ba-tag ba-tag-l">세척 전</span><span class="ba-tag ba-tag-r">세척 후</span>
         <div class="ba-track"><div class="ba-handle" role="slider" tabindex="0" aria-label="세척 전후 비교" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div></div>
       </div></div>
-    </div>
   </section>
 
-  <section id="cases" class="gal">
+  <section id="cases">
     <div class="wrap gal-head">
-      <p class="kick">시공 사례</p>
-      <h2 class="up">최근 작업한 현장</h2>
-      <p class="lead">학교, 관공서, 병원, 빌딩, 상가</p>
-    </div>
-    <div class="gal-sheet">
+      <div><p class="kick">시공 사례</p><h2 class="up">최근 작업한 현장</h2></div>
       <div class="gal-nav"><button type="button" data-dir="-1" aria-label="이전 사례"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-dir="1" aria-label="다음 사례"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      <div class="gal-strip" tabindex="0" role="region" aria-label="시공 사례 목록">
+    </div>
+    <div class="gal-strip" tabindex="0" role="region" aria-label="시공 사례 목록">
         <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○구</span>, 학교</small><h3>천장형 4way <span class="ph">○○</span>대 분해 세척</h3></article>
         <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○시</span>, 병원</small><h3>진료실, 대기실 <span class="ph">○○</span>대 세척</h3></article>
         <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○동</span>, 상가</small><h3>식당 천장형, 스탠드 세척</h3></article>
         <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○시</span>, 관공서</small><h3>사무실 천장형 <span class="ph">○○</span>대 세척</h3></article>
         <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○구</span>, 빌딩</small><h3>층별 시스템 에어컨 <span class="ph">○○</span>대 세척</h3></article>
       </div>
-    </div>
   </section>
 
   <section id="process">
     <div class="wrap">
       <div class="center"><p class="kick">진행 순서</p><h2 class="up">견적부터 보고까지 이렇게 진행합니다</h2></div>
-      <div class="proc up">
-        <div class="proc-side"><p>처음 연락부터<br>사진 보고까지<br>한 팀이 챙깁니다</p><a class="btn btn-line" href="#quote">견적 요청하기</a></div>
-        <ol>
-          <li><b class="num">1</b><h3>대수와 기종을 보고 견적을 드립니다</h3><p>현장 사진이나 목록만 보내 주셔도 됩니다. 필요하면 직접 와서 봅니다.</p></li>
+      <ol class="proc up">
+          <li><b class="num">1</b><h3>기종과 대수로 견적을 냅니다</h3><p>현장 사진이나 목록만 보내 주셔도 됩니다. 필요하면 직접 와서 봅니다.</p></li>
           <li><b class="num">2</b><h3>운영에 지장 없는 날로 잡습니다</h3><p>방학, 휴무일, 영업 전후처럼 비는 시간에 맞춥니다.</p></li>
           <li><b class="num">3</b><h3>한 대씩 분해해서 닦습니다</h3><p>패널, 필터, 송풍팬, 드레인판을 떼어내고 열교환기까지 세척한 뒤 말리고 살균합니다.</p></li>
           <li><b class="num">4</b><h3>켜 보고, 사진으로 보고드립니다</h3><p>바람과 온도, 소리를 확인하고 기기마다 세척 전후 사진을 정리해 드립니다.</p></li>
         </ol>
-      </div>
     </div>
   </section>
 
@@ -1012,6 +1008,13 @@ html { scroll-padding-top: 64px; }
       strip.scrollBy({ left: b.dataset.dir * (strip.querySelector('.card').offsetWidth + 16), behavior: calm ? 'auto' : 'smooth' })));
     strip.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
   })();
+  // the bar under the headline carries both answers into the quote form
+  document.getElementById('quick').addEventListener('submit', (e) => {
+    e.preventDefault();
+    for (const k of ['type', 'qty']) document.getElementById('f-' + k).selectedIndex = document.getElementById('q-' + k).selectedIndex;
+    document.getElementById('quote').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+    document.getElementById('f-org').focus({ preventScroll: true });
+  });
   // a service card carries its type into the quote form
   document.querySelectorAll('.svc-card').forEach((c) => c.addEventListener('click', () => {
     const sel = document.getElementById('f-type');
