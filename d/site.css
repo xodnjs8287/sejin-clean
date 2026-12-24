@@ -64,7 +64,7 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 .btn-fill { background: var(--color-fill); color: var(--color-white); }
 .btn-fill:hover { background: var(--color-fill-hover); }
 .btn-soft { background: var(--color-panel-2); color: var(--color-ink); }
-.btn-soft:hover { background: #dce0e5; }
+.btn-soft:hover { background: #d9dfe8; }
 
 /* nav */
 .nav { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, 0.97); box-shadow: 0 1px 0 rgba(227, 229, 231, 0); transition: box-shadow 240ms var(--ease-out); }
@@ -84,7 +84,7 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 .menu-btn span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--color-ink); transition: transform 240ms var(--ease-out); }
 .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
 .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-.m-menu { position: absolute; left: 0; right: 0; top: 64px; background: var(--color-white); padding: 8px var(--gutter) 24px; box-shadow: 0 24px 40px rgba(20, 22, 25, 0.08); animation: menu-in 240ms var(--ease-out); }
+.m-menu { position: absolute; left: 0; right: 0; top: 64px; background: var(--color-white); padding: 8px var(--gutter) 24px; box-shadow: var(--shadow); animation: menu-in 240ms var(--ease-out); }
 .m-menu[hidden] { display: none; }
 .m-menu ul { display: grid; }
 .m-menu ul a { display: block; padding: 16px 4px; font-size: 20px; font-weight: 700; color: var(--color-ink); border-bottom: 1px solid var(--color-line); }
@@ -131,7 +131,7 @@ section { padding-block: var(--section) 0; }
 .ba-tag-r { right: calc(var(--ix) + 24px); background: var(--color-fill); color: var(--color-white); }
 .ba-track { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; transform: translate3d(50%, 0, 0); will-change: transform; z-index: 1; pointer-events: none; }
 .ba-track::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--color-white); }
-.ba-handle { position: absolute; top: 50%; left: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: var(--color-white); color: var(--color-ink); display: grid; place-items: center; box-shadow: 0 6px 24px rgba(20, 22, 25, 0.16); pointer-events: auto; transition: transform 160ms var(--ease-out); }
+.ba-handle { position: absolute; top: 50%; left: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: var(--color-white); color: var(--color-ink); display: grid; place-items: center; box-shadow: var(--shadow); pointer-events: auto; transition: transform 160ms var(--ease-out); }
 .ba-handle svg { width: 22px; height: 22px; }
 .ba.drag .ba-handle { transform: scale(1.08); }
 .ba.settle .ba-track, .ba.settle .ba-win, .ba.settle .ba-after { transition: transform 420ms var(--ease-out); }
@@ -141,7 +141,7 @@ section { padding-block: var(--section) 0; }
 .who-stage { position: relative; margin: 64px auto 0; max-width: 960px; }
 .who-photo { aspect-ratio: 16 / 8; border-radius: var(--r-xl); background: var(--color-panel); display: grid; place-items: center; color: var(--color-muted); font-size: 15px; text-align: center; padding: 24px; }
 .chips { position: absolute; inset: 0; pointer-events: none; }
-.chip { position: absolute; padding: 20px 24px; border-radius: var(--r-m); border: 1px solid var(--color-line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06); text-align: left; }
+.chip { position: absolute; padding: 20px 24px; border-radius: var(--r-m); border: 1px solid var(--color-line); box-shadow: var(--shadow); text-align: left; }
 .chip small { color: var(--color-muted); opacity: 1 !important; }
 .who-line { display: none; }
 .chip small { display: block; font-size: 14px; font-weight: 600; opacity: 0.72; margin-bottom: 2px; }
@@ -235,7 +235,7 @@ section { padding-block: var(--section) 0; }
 .field input, .field select, .field textarea { width: 100%; min-height: 56px; padding: 16px; border-radius: 14px; border: 1px solid transparent; background-color: var(--color-white); font-size: 17px; transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
 .field textarea { min-height: 120px; resize: vertical; }
 .field input, .field select { height: 56px; }
-.field select { appearance: none; -webkit-appearance: none; padding: 0 48px 0 16px; background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23585c63' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 18px center / 16px; }
+.field select { appearance: none; -webkit-appearance: none; padding: 0 48px 0 16px; background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%235b6472' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 18px center / 16px; }
 .field input::placeholder, .field textarea::placeholder { color: #787b7e; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--color-ink-2); box-shadow: 0 0 0 4px rgba(25, 27, 29, 0.08); }
 .form-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
@@ -490,7 +490,7 @@ h2, h3, .lead, .proc p, .svc-card p { text-wrap: balance; }
 .hero .btn-soft:hover { background: var(--color-panel-2); }
 .hero .lead { margin: 20px 0 32px; max-width: 520px; }
 .hero-art { height: min(56svh, 500px); }
-.quick { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 16px; align-items: center; margin-top: 40px; padding: 20px 20px 20px 32px; border-radius: var(--r-l); background: var(--color-white); box-shadow: 0 12px 40px rgba(30, 47, 65, 0.1); }
+.quick { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 16px; align-items: center; margin-top: 40px; padding: 20px 20px 20px 32px; border-radius: var(--r-l); background: var(--color-white); box-shadow: var(--shadow); }
 .quick-t { margin-right: 24px; font-size: 20px; font-weight: 700; line-height: 1.4; }
 .quick .field { gap: 4px; }
 .quick .field label { font-size: 14px; }
@@ -506,7 +506,7 @@ h2, h3, .lead, .proc p, .svc-card p { text-wrap: balance; }
 .svc { padding-top: 112px; }
 .svc .lead { margin-top: 12px; max-width: 520px; }
 .svc-grid { position: relative; margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-.svc-card { height: 100%; display: flex; flex-direction: column; align-items: center; padding: 48px 24px 36px; text-align: center; border-radius: var(--r-l); background: var(--color-white); border: 2px solid transparent; box-shadow: 0 8px 32px rgba(30, 47, 65, 0.08); transition: border-color 160ms var(--ease-out); }
+.svc-card { height: 100%; display: flex; flex-direction: column; align-items: center; padding: 48px 24px 36px; text-align: center; border-radius: var(--r-l); background: var(--color-white); border: 2px solid transparent; box-shadow: var(--shadow); transition: border-color 160ms var(--ease-out); }
 .svc-card:hover { border-color: var(--color-fill); }
 .svc-card svg { width: 80px; height: 80px; margin-bottom: 20px; color: var(--color-fill); }
 .svc-card p { margin: 8px 0 24px; font-size: 16px; color: var(--color-body); }
@@ -610,21 +610,23 @@ body, .btn { font-size: 18px; }
 
 /* colour: one blue family taken from the logo, on white and pale sky */
 :root {
-  --color-fill: #0b5bd3;
-  --color-fill-hover: #094cb0;
-  --color-accent: #0b5bd3;
-  --color-accent-light: #dbe9ff;
-  --color-focus: #2773c0;
-  --color-ink: #1a1a1a;
-  --color-ink-2: #262626;
-  --r-xl: 16px;
-  --r-l: 14px;
-  --r-m: 12px;
-  --color-body: #4a4a4a;
-  --color-muted: #626262;
-  --color-line: #e1e3e5;
-  --color-panel: #f3f5f7;
-  --color-panel-2: #e6eaee;
+  --shadow: 0 16px 56px rgba(43, 70, 110, 0.08);
+  --r-in: 8px; /* inside a card: card corner 24 minus its padding 16, never under 8 */
+  --color-fill: #2b5fb8;
+  --color-fill-hover: #234e98;
+  --color-accent: #2b5fb8;
+  --color-accent-light: #dde6f4;
+  --color-focus: #4478c4;
+  --color-ink: #1b2029;
+  --color-ink-2: #272d38;
+  --r-xl: 24px;
+  --r-l: 24px;
+  --r-m: 16px;
+  --color-body: #464e5a;
+  --color-muted: #5b6472;
+  --color-line: #dfe4eb;
+  --color-panel: #f3f5f9;
+  --color-panel-2: #e5e9f0;
 }
 .logo-oval { fill: #103865; }
 .xp { color: var(--color-fill); }
@@ -639,7 +641,7 @@ body, .btn { font-size: 18px; }
 .page-head h1 { font-size: 48px; }
 .page-head .lead { margin-top: 16px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
-.tabs a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 14px; background: var(--color-white); font-size: 17px; font-weight: 600; box-shadow: 0 2px 12px rgba(30, 47, 65, 0.08); }
+.tabs a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 14px; background: var(--color-white); font-size: 17px; font-weight: 600; box-shadow: var(--shadow); }
 .tabs a:hover { background: var(--color-panel-2); }
 .page-head + section { padding-top: 56px; }
 .go-link { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; font-size: 18px; font-weight: 700; color: var(--color-accent); }
@@ -690,7 +692,7 @@ body, .btn { font-size: 18px; }
 .place .rows a { font-weight: 600; color: var(--color-ink); }
 .page-head + .contact { margin-top: 0; background: none; }
 .page-head + .contact .contact-grid { margin-top: 0; }
-.page-head + .contact .reach, .page-head + .contact .form { box-shadow: 0 8px 32px rgba(30, 47, 65, 0.08); }
+.page-head + .contact .reach, .page-head + .contact .form { box-shadow: var(--shadow); }
 #quote { scroll-margin-top: 24px; }
 .send { display: flex; gap: 8px; }
 .send [value="sms"] { display: none; }
@@ -779,7 +781,7 @@ h3, .card h3, .proc li h3, .faq summary { font-size: 22px; line-height: 1.4; let
 
 /* ---------- flat and plain: one solid ground, one blue, small corners, lines instead of shadows ---------- */
 .btn, .call, .hero .actions .btn-soft, .cta .btn-soft, .callbar .btn, .nav-cta, .menu-btn, .tabs a, .field input, .field select, .field textarea { border-radius: 10px; }
-.quick, .svc-card, .tabs a, .page-head + .contact .reach, .page-head + .contact .form { box-shadow: none; border: 1px solid var(--color-line); }
+.quick, .svc-card, .tabs a, .page-head + .contact .reach, .page-head + .contact .form { border: 1px solid var(--color-line); }
 .parts li { border-radius: 6px; }
 .ba-sec .ba-bleed { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
 .ba { border-radius: var(--r-l); }
@@ -807,3 +809,18 @@ h3, .card h3, .proc li h3, .faq summary { font-size: 22px; line-height: 1.4; let
   .place .rows > div { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 16px 0; }
   .map { min-height: 280px; }
 }
+
+/* corners: what sits inside a card is less round than the card */
+.btn, .call, .hero .actions .btn-soft, .cta .btn-soft, .callbar .btn, .nav-cta, .menu-btn, .tabs a { border-radius: 12px; }
+.quick .btn, .form .btn, .field input, .field select, .field textarea, .reach-list a { border-radius: var(--r-in); }
+.quick { padding: 16px 16px 16px 32px; }
+@media (max-width: 1100px) { .quick { padding: 16px; } }
+@media (max-width: 640px) { .form { padding: 24px 16px; } }
+.ba-handle { box-shadow: 0 8px 40px rgba(43, 70, 110, 0.16); }
+
+/* icons: one set, 2px round lines at every size; 20 in the page, 28 in the call button, 72 for machines (56 on phones) */
+symbol path, svg[viewBox="0 0 24 24"] path, svg[viewBox="0 0 80 80"] * { vector-effect: non-scaling-stroke; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
+.btn svg, .nav-cta svg, .go-link svg, .faq summary svg, .ba-handle svg, .reach-list svg, .done-mark svg { width: 20px; height: 20px; }
+.btn.call svg { width: 28px; height: 28px; }
+.svc-card svg, .type-pic svg { width: 72px; height: 72px; }
+@media (max-width: 640px) { .svc-card svg, .type-pic svg { width: 56px; height: 56px; } }
