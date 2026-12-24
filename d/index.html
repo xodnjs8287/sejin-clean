@@ -594,6 +594,34 @@ h2, h3, .lead, .proc p, .svc-card p { text-wrap: balance; }
 }
 @media (max-width: 359px) { .hero h1 { font-size: 26px; } .hero .actions svg { display: none; } .quick { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .ly, .spin { animation: none; } }
+
+/* larger type for older readers: nothing people need to read is under 16px */
+body, .btn { font-size: 18px; }
+.lead, .faq details p { font-size: 20px; }
+.kick, .svc-card p, .proc li p, .reach-list .v, .field input, .field select, .field textarea, .quick .field select { font-size: 18px; }
+.nav ul a, .nav-cta, .svc-card span, .card small, .field label, .quick .field label, .status, .form-foot small, .done p, .reach-list .k, .reach-name { font-size: 17px; }
+.hint, .opt, .ba-tag, .ba-empty, .card .thumb, .site-foot { font-size: 16px; }
+.m-menu ul a { font-size: 22px; }
+.faq summary { font-size: 22px; }
+.hero .actions { align-items: stretch; }
+.hero .call { gap: 16px; padding: 16px 32px 16px 28px; border-radius: 20px; text-align: left; }
+.hero .call svg { width: 40px; height: 40px; }
+.hero .call small { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--color-accent-light); }
+.site-foot .slot { font-size: 16px; }
+.hero .call b { display: block; font-size: 40px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; white-space: nowrap; }
+.hero .actions .btn-soft { border-radius: 20px; }
+@media (min-width: 901px) and (max-width: 1100px) { .nav ul a { padding-inline: 9px; } .hero h1 { font-size: clamp(42px, 4.6vw, 48px); } .hero .call b { font-size: 34px; } }
+@media (max-width: 640px) {
+  .lead, .faq details p { font-size: 18px; }
+  .faq summary { font-size: 20px; }
+  .svc-card p, .svc-card span { font-size: 16px; }
+  .hero .actions { grid-template-columns: minmax(0, 1fr); }
+  .hero .actions .call { gap: 14px; padding: 16px 20px; }
+  .hero .actions .btn-soft { font-size: 18px; }
+  .hero .call b { font-size: clamp(26px, 8.4vw, 36px); }
+  .callbar .btn { font-size: 18px; }
+}
+@media (max-width: 359px) { .hero .actions svg { display: block; } .hero .call svg { width: 32px; height: 32px; } .svc-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -637,7 +665,7 @@ h2, h3, .lead, .proc p, .svc-card p { text-wrap: balance; }
           <h1>건물 전체 냉난방기,<br><span class="accent">속까지</span> 분해해서 닦습니다</h1>
           <p class="lead">학교, 관공서, 병원, 빌딩, 상가처럼 시스템 에어컨이 많은 곳이라면 전국 어디든 찾아갑니다.</p>
           <div class="actions">
-            <a class="btn btn-fill num" href="tel:0516231113" aria-label="051-623-1113 전화 걸기"><svg aria-hidden="true"><use href="#i-phone"/></svg>051-623-1113</a>
+            <a class="btn btn-fill call" href="tel:0516231113"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><small>전화 상담</small><b class="num">051-623-1113</b></span></a>
             <a class="btn btn-soft" href="sms:01056999063"><svg aria-hidden="true"><use href="#i-sms"/></svg>문자로 문의</a>
           </div>
         </div>
@@ -647,7 +675,7 @@ h2, h3, .lead, .proc p, .svc-card p { text-wrap: balance; }
         <p class="quick-t">기종과 대수부터 <br>골라 보세요</p>
         <div class="field"><label for="q-type">주요 기종</label><select id="q-type"><option>천장형 (시스템)</option><option>스탠드</option><option>벽걸이</option><option>2in1 (스탠드+벽걸이)</option><option>여러 종류 섞여 있음</option><option>잘 모르겠어요</option></select></div>
         <div class="field"><label for="q-qty">대략 대수</label><select id="q-qty"><option>1~5대</option><option>6~20대</option><option>21~50대</option><option>50대 넘음</option></select></div>
-        <button class="btn btn-fill" type="submit">견적 이어서 쓰기</button>
+        <button class="btn btn-fill" type="submit">견적 받기</button>
       </form>
     </div>
   </section>
@@ -658,10 +686,10 @@ h2, h3, .lead, .proc p, .svc-card p { text-wrap: balance; }
       <h2 class="up">어떤 기종이든 분해해서 닦습니다</h2>
       <p class="lead">비용은 대수, 기종, 설치된 현장에 따라 달라집니다. 현장 사진이나 기기 목록을 보내 주시면 출장비까지 넣은 금액으로 알려 드립니다.</p>
       <ul class="svc-grid">
-        <li class="up"><a class="svc-card" href="#quote" data-type="천장형"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 28h56l-8 14H20Z"/><path d="M28 35h24"/><path d="M24 52c0 6-5 7-5 13M40 52v14M56 52c0 6 5 7 5 13" opacity=".45"/></svg><h3>천장형</h3><p>시스템 에어컨<br>1way, 2way, 4way, 원형</p><span>이 기종으로 견적 받기</span></a></li>
-        <li class="up"><a class="svc-card" href="#quote" data-type="스탠드"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="26" y="8" width="28" height="62" rx="5"/><circle cx="40" cy="24" r="7"/><path d="M34 42h12M34 49h12M34 56h12" opacity=".45"/></svg><h3>스탠드</h3><p>전면 패널, 필터,<br>송풍팬, 열교환기</p><span>이 기종으로 견적 받기</span></a></li>
-        <li class="up"><a class="svc-card" href="#quote" data-type="벽걸이"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="18" width="64" height="26" rx="5"/><path d="M18 36h44"/><path d="M24 52c0 6-5 7-5 13M40 52v14M56 52c0 6 5 7 5 13" opacity=".45"/></svg><h3>벽걸이</h3><p>전면 패널부터<br>송풍팬까지 완전 분해</p><span>이 기종으로 견적 받기</span></a></li>
-        <li class="up"><a class="svc-card" href="#quote" data-type="2in1"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="20" width="22" height="50" rx="4"/><circle cx="19" cy="33" r="5"/><path d="M14 48h10M14 55h10" opacity=".45"/><rect x="38" y="14" width="36" height="18" rx="4"/><path d="M45 26h22"/><path d="M48 40v10M56 40v10M64 40v10" opacity=".45"/></svg><h3>2in1</h3><p>스탠드와 벽걸이<br>한 세트</p><span>이 기종으로 견적 받기</span></a></li>
+        <li class="up"><a class="svc-card" href="#quote" data-type="천장형"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 28h56l-8 14H20Z"/><path d="M28 35h24"/><path d="M24 52c0 6-5 7-5 13M40 52v14M56 52c0 6 5 7 5 13" opacity=".45"/></svg><h3>천장형</h3><p>시스템 에어컨<br>1way, 2way, 4way, 원형</p><span>견적 받기</span></a></li>
+        <li class="up"><a class="svc-card" href="#quote" data-type="스탠드"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="26" y="8" width="28" height="62" rx="5"/><circle cx="40" cy="24" r="7"/><path d="M34 42h12M34 49h12M34 56h12" opacity=".45"/></svg><h3>스탠드</h3><p>전면 패널, 필터,<br>송풍팬, 열교환기</p><span>견적 받기</span></a></li>
+        <li class="up"><a class="svc-card" href="#quote" data-type="벽걸이"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="18" width="64" height="26" rx="5"/><path d="M18 36h44"/><path d="M24 52c0 6-5 7-5 13M40 52v14M56 52c0 6 5 7 5 13" opacity=".45"/></svg><h3>벽걸이</h3><p>전면 패널부터<br>송풍팬까지 완전 분해</p><span>견적 받기</span></a></li>
+        <li class="up"><a class="svc-card" href="#quote" data-type="2in1"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="20" width="22" height="50" rx="4"/><circle cx="19" cy="33" r="5"/><path d="M14 48h10M14 55h10" opacity=".45"/><rect x="38" y="14" width="36" height="18" rx="4"/><path d="M45 26h22"/><path d="M48 40v10M56 40v10M64 40v10" opacity=".45"/></svg><h3>2in1</h3><p>스탠드와 벽걸이<br>한 세트</p><span>견적 받기</span></a></li>
       </ul>
     </div>
   </section>
