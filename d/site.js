@@ -12,24 +12,28 @@ addEventListener('load', () => setTimeout(() => document.documentElement.classLi
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
 })();
 
+// "문의" tab: choose how to ask without leaving the page (old phones just follow the link)
 (() => {
-  const bar = document.querySelector('.callbar'), hero = document.querySelector('.hero .actions');
-  if (!bar || !hero || !('IntersectionObserver' in window)) { bar && bar.classList.add('show'); return; }
-  new IntersectionObserver(([en]) => bar.classList.toggle('show', !en.isIntersecting && en.boundingClientRect.top < 0)).observe(hero);
+  const sheet = document.getElementById('sheet'), ask = document.getElementById('ask');
+  if (!sheet || !sheet.showModal) return;
+  ask.addEventListener('click', (e) => { e.preventDefault(); sheet.showModal(); });
+  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('a, button')) sheet.close(); });
 })();
 
-// split h2 into lines for the slide-up
-document.querySelectorAll('h2.up').forEach((h) => {
-  h.classList.add('lines');
-  h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map((l, n) => `<span class="ln" style="--n:${n}"><span>${l}</span></span>`).join('');
-});
-
-(() => {
-  const els = document.querySelectorAll('.up');
-  if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('on')); return; }
-  const io = new IntersectionObserver((list) => list.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  els.forEach((e) => io.observe(e));
+// short notice that goes away by itself
+const toast = (() => {
+  const el = document.createElement('p'); let t;
+  el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el);
+  return (msg) => { el.textContent = msg; el.classList.add('on'); clearTimeout(t); t = setTimeout(() => el.classList.remove('on'), 3000); };
 })();
+document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); toast('주소를 복사했습니다'); }
+  catch { // in-app browsers (KakaoTalk and such) may refuse the new way
+    const t = document.createElement('textarea'); t.value = b.dataset.copy; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+    const ok = document.execCommand('copy'); t.remove();
+    toast(ok ? '주소를 복사했습니다' : '복사하지 못했습니다. 주소를 길게 눌러 주세요');
+  }
+}));
 
 (() => {
   const ba = document.getElementById('ba'); if (!ba) return;
@@ -105,14 +109,39 @@ for (const k of ['type', 'qty']) {
   if (i >= 0) form.elements[k].selectedIndex = i;
 }
 const status = form.querySelector('.status'), fields = [...form.elements].filter((el) => el.name);
-const flag = (el, msg) => { el.closest('.field').append(status); status.textContent = ''; void status.offsetWidth; status.textContent = msg; el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); el.focus(); };
+const flag = (el, msg) => { if (at) go(+el.closest('.field').dataset.step); el.closest('.field').append(status); status.textContent = ''; void status.offsetWidth; status.textContent = msg; el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); el.focus(); };
+const valid = (list) => {
+  for (const el of list) {
+    if (el.dataset.need && !el.value.trim()) { flag(el, el.dataset.need); return false; }
+    if (el.type === 'tel' && !/^[0-9\-\s]{9,}$/.test(el.value.trim())) { flag(el, '연락받을 번호를 다시 확인해 주세요.\n예: 010-1234-5678'); return false; }
+  }
+  return true;
+};
+
+// phones: the quote form in three short steps (site.css shows them only on narrow screens)
+const stepper = form.querySelector('.stepper'), names = ['기종과 대수', '지역과 요청 사항', '연락처'];
+const narrow = matchMedia('(max-width: 640px)'), stepping = () => stepper && narrow.matches;
+const ofStep = (n) => fields.filter((el) => +el.closest('.field').dataset.step === n);
+let at = 0;
+const go = (n, move) => {
+  at = n; form.dataset.at = n; status.textContent = '';
+  const title = stepper.querySelector('p');
+  title.textContent = `${n} / 3  ${names[n - 1]}`;
+  if (move) { form.scrollIntoView({ behavior: 'instant', block: 'start' }); title.focus({ preventScroll: true }); }
+};
+if (stepper) {
+  go(asked.has('qty') ? 2 : 1); // type and count already picked on the first page
+  form.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
+    const d = +b.dataset.go;
+    if (d < 0 || valid(ofStep(at))) go(at + d, true);
+  }));
+}
+
 form.addEventListener('submit', (ev) => {
   ev.preventDefault();
   fields.forEach((el) => el.classList.remove('bad'));
-  for (const el of fields) {
-    if (el.dataset.need && !el.value.trim()) { flag(el, el.dataset.need); return; }
-    if (el.type === 'tel' && !/^[0-9\-\s]{9,}$/.test(el.value.trim())) { flag(el, '연락받을 번호를 다시 확인해 주세요.\n예: 010-1234-5678'); return; }
-  }
+  if (stepping() && at < 3) { if (valid(ofStep(at))) go(at + 1, true); return; } // Enter moves on
+  if (!valid(fields)) return;
   status.textContent = '';
   const kind = '[' + form.dataset.send + ']';
   const body = fields.map((el) => el.tagName === 'TEXTAREA' ? '\n' + el.value.trim() : el.labels[0].textContent + ': ' + el.value.trim()).join('\n');
