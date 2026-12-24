@@ -23,7 +23,7 @@
   --r-xl: 40px;
   --r-l: 28px;
   --r-m: 20px;
-  --container: 1224px;
+  --container: 1360px;
   --gutter: 24px;
   --section: 128px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -632,7 +632,7 @@ body, .btn { font-size: 18px; }
 .hero { background: var(--color-panel); }
 .contact { background: var(--color-panel); }
 .contact .reach, .contact .form { border-color: transparent; }
-.site-foot { background: #222; }
+.site-foot { background: var(--color-white); color: var(--color-body); border-top: 1px solid var(--color-line); }
 
 /* ---------- pages under the menu ---------- */
 .page-head { padding: 136px 0 64px; background: var(--color-panel); }
@@ -781,9 +781,10 @@ h3, .card h3, .proc li h3, .faq summary { font-size: 22px; line-height: 1.4; let
 .btn, .call, .hero .actions .btn-soft, .cta .btn-soft, .callbar .btn, .nav-cta, .menu-btn, .tabs a, .field input, .field select, .field textarea { border-radius: 10px; }
 .quick, .svc-card, .tabs a, .page-head + .contact .reach, .page-head + .contact .form { box-shadow: none; border: 1px solid var(--color-line); }
 .parts li { border-radius: 6px; }
-.ba-sec .ba-bleed { width: min(100% - 2 * var(--gutter), 1224px); margin-inline: auto; }
+.ba-sec .ba-bleed { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
 .ba { border-radius: var(--r-l); }
 .gal-head .go-link { flex: none; }
 .cards { gap: 24px; }
 @media (max-width: 640px) { .gal-head { display: block; } .gal-head .go-link { margin-top: 4px; } .cards { margin-top: 20px; } }
 @media (min-width: 641px) and (max-width: 900px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1101px) { :root { --gutter: clamp(24px, 10vw - 100px, 72px); } }
