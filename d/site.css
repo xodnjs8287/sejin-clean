@@ -725,3 +725,6 @@ body, .btn { font-size: 18px; }
   .send { flex-direction: column; width: 100%; }
 }
 @media (max-width: 359px) { .reach { padding-inline: 16px; } .reach-list a { grid-template-columns: 50px minmax(0, 1fr); gap: 8px; } .reach-list .go { display: none; } .reach-list .v { font-size: 16px; } .reach-list .v.big { font-size: 21px; } }
+/* the 11-digit mobile number has to fit one line on every phone */
+@media (max-width: 640px) { .call b { font-size: clamp(23px, 7.6vw, 36px); } .cta .call { padding-inline: 20px; } .reach-list .v.big { font-size: clamp(19px, 5.6vw, 22px); white-space: nowrap; } }
+@media (max-width: 359px) { .hero .actions .call, .cta .call { gap: 10px; padding-inline: 14px; } .call svg { width: 28px; height: 28px; } .call b { font-size: 24px; } }
