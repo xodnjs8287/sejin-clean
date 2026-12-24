@@ -26,14 +26,16 @@ const toast = (() => {
   el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el);
   return (msg) => { el.textContent = msg; el.classList.add('on'); clearTimeout(t); t = setTimeout(() => el.classList.remove('on'), 3000); };
 })();
-document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copy); toast('주소를 복사했습니다'); }
+const copy = async (text, what) => {
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); }
   catch { // in-app browsers (KakaoTalk and such) may refuse the new way
-    const t = document.createElement('textarea'); t.value = b.dataset.copy; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
-    const ok = document.execCommand('copy'); t.remove();
-    toast(ok ? '주소를 복사했습니다' : '복사하지 못했습니다. 주소를 길게 눌러 주세요');
+    const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+    ok = document.execCommand('copy'); t.remove();
   }
-}));
+  toast(ok ? what + ' 복사했습니다' : '복사하지 못했습니다. 글을 직접 선택해 복사해 주세요');
+};
+document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => copy(b.dataset.copy, '주소를')));
 
 (() => {
   const ba = document.getElementById('ba'); if (!ba) return;
@@ -151,10 +153,13 @@ form.addEventListener('submit', (ev) => {
     : 'mailto:sejin11137@naver.com?subject=' + encodeURIComponent(kind + ' ' + fields[0].value.trim()) + '&body=' + encodeURIComponent(body);
   const done = form.querySelector('.done');
   done.querySelectorAll('.app').forEach((x) => { x.textContent = sms ? '문자' : '메일'; });
+  done.querySelector('.to').textContent = sms ? '010-5699-9063' : 'sejin11137@naver.com';
+  done.querySelector('button').onclick = () => copy(kind + '\n' + body, '적은 내용을');
   done.hidden = false; done.classList.remove('in'); void done.offsetWidth; done.classList.add('in');
 });
 
-form.addEventListener('input', (e) => { e.target.classList.remove('bad'); if (e.target.parentNode.contains(status)) status.textContent = ''; });
+form.addEventListener('input', (e) => { form.querySelector('.done').hidden = true; // what it would copy is now out of date
+  e.target.classList.remove('bad'); if (e.target.parentNode.contains(status)) status.textContent = ''; });
 });
 
 // text buttons open with a short form already typed in

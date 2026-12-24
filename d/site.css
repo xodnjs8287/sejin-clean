@@ -716,3 +716,8 @@ a, button, summary, select, label { touch-action: manipulation; -webkit-tap-high
 .callbar a:active, .svc-row:active, .sheet li a:active { background-color: var(--color-panel-2); }
 .callbar .tab-call:active { background-color: var(--color-fill-hover); }
 @media (max-width: 640px) { .xp text { font-size: 30px; } }
+
+.done .btn { margin-top: 12px; }
+.done .to { font-weight: 700; color: var(--color-ink); }
+/* phones: the bottom bar already has the call button */
+@media (max-width: 640px) { .nav .nav-cta { display: none; } }
