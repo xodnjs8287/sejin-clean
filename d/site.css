@@ -619,23 +619,26 @@ body, .btn { font-size: 18px; }
 :root {
   --color-fill: oklch(34% 0.09 254);
   --color-fill-hover: oklch(28% 0.08 254);
-  --color-accent: oklch(45% 0.12 253);
+  --color-accent: oklch(48% 0.16 254);
   --color-accent-light: oklch(92% 0.03 250);
   --color-focus: oklch(55% 0.14 252);
-  --color-ink: #14213d;
-  --color-panel: #f1f6f9;
-  --color-panel-2: #e2ebf1;
+  --color-ink: oklch(24% 0.06 254);
+  --color-body: oklch(40% 0.025 254);
+  --color-muted: oklch(48% 0.025 254);
+  --color-line: oklch(90% 0.015 254);
+  --color-panel: oklch(97% 0.014 245);
+  --color-panel-2: oklch(93.5% 0.026 245);
 }
 .logo-oval { fill: oklch(34% 0.09 254); }
 .xp { color: var(--color-fill); }
 .field input::placeholder, .field textarea::placeholder { color: oklch(51% 0.01 254); }
-.hero { background: linear-gradient(180deg, #e4eff6, #fff); }
-.contact { background: #f1f6f9; }
+.hero { background: linear-gradient(180deg, oklch(91.5% 0.05 240), #fff); }
+.contact { background: oklch(96.5% 0.018 245); }
 .contact .reach, .contact .form { border-color: transparent; }
-.site-foot { background: #14213d; }
+.site-foot { background: oklch(27% 0.075 254); }
 
 /* ---------- pages under the menu ---------- */
-.page-head { padding: 136px 0 64px; background: linear-gradient(180deg, #e4eff6, #fff); }
+.page-head { padding: 136px 0 64px; background: linear-gradient(180deg, oklch(91.5% 0.05 240), #fff); }
 .page-head h1 { font-size: 48px; }
 .page-head .lead { margin-top: 16px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
@@ -652,7 +655,7 @@ body, .btn { font-size: 18px; }
 .m-menu a[aria-current] { color: var(--color-accent); }
 
 /* call to action closing every page */
-.cta { margin-top: var(--section); padding-block: 72px; background: #f1f6f9; }
+.cta { margin-top: var(--section); padding-block: 72px; background: oklch(96.5% 0.018 245); }
 .cta .wrap { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .cta .actions { flex: none; align-items: stretch; }
 .cta .btn-soft { background: var(--color-white); border-radius: 20px; padding-inline: 28px; }
@@ -728,3 +731,40 @@ body, .btn { font-size: 18px; }
 /* the 11-digit mobile number has to fit one line on every phone */
 @media (max-width: 640px) { .call b { font-size: clamp(23px, 7.6vw, 36px); } .cta .call { padding-inline: 20px; } .reach-list .v.big { font-size: clamp(19px, 5.6vw, 22px); white-space: nowrap; } }
 @media (max-width: 359px) { .hero .actions .call, .cta .call { gap: 10px; padding-inline: 14px; } .call svg { width: 28px; height: 28px; } .call b { font-size: 24px; } }
+
+/* ---------- one type scale and one left edge for every page ----------
+   56 home title, 48 page title, 40 section, 22 item, 20 lead, 18 text, 16 small */
+.hero h1 { font-size: 56px; }
+h3, .card h3, .proc li h3, .faq summary { font-size: 22px; line-height: 1.4; letter-spacing: -0.015em; }
+.quick-t { font-size: 22px; }
+.nav ul a, .nav-cta, .svc-card > span, .card small, .field label, .quick .field label, .status, .form-foot small, .done p, .reach-list .k, .reach-name, .call small, .tabs a, .m-menu .sub a { font-size: 18px; }
+.slot { font-size: 16px; }
+.reach-list .v.tel { font-size: 20px; }
+.ba-ph { font-size: 22px; }
+.center, .svc-card { text-align: left; }
+.center .lead { margin: 12px 0 0; max-width: none; }
+.svc { padding-top: var(--section); }
+.svc-card { align-items: flex-start; padding: 36px 32px 32px; }
+.svc-card svg { margin-left: -6px; }
+.svc-grid, .ba-sec .ba-bleed, .gal-strip, .proc, .types, .place { margin-top: 48px; }
+.hello { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; }
+.hello .photo { aspect-ratio: 1; }
+.place { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+.after { margin-top: 28px; }
+.before { margin-bottom: 32px; }
+@media (max-width: 1100px) { .hero h1 { font-size: 48px; } }
+@media (min-width: 901px) and (max-width: 1100px) { .hero h1 { font-size: clamp(42px, 4.6vw, 48px); } .nav ul a { padding-inline: 8px; } }
+@media (max-width: 900px) { .hero h1 { font-size: 40px; } .hello, .place { grid-template-columns: minmax(0, 1fr); gap: 32px; } .hello .photo { aspect-ratio: 4 / 3; } }
+@media (max-width: 640px) {
+  .hero h1 { font-size: 32px; }
+  h3, .card h3, .proc li h3, .faq summary, .quick-t { font-size: 20px; }
+  .svc-card { padding: 24px 20px 20px; }
+  .svc-card p, .svc-card > span { font-size: 18px; }
+  .svc-grid, .ba-sec .ba-bleed, .gal-strip, .proc, .types, .place { margin-top: 32px; }
+  .hero .actions .btn, .quick .field select { font-size: 18px; }
+  .ba-ph { font-size: 16px; }
+}
+@media (max-width: 359px) { .hero h1 { font-size: 26px; } }
+.ba-ph { color: var(--color-body); opacity: 1; }
+@media (max-width: 480px) { .quick .field { grid-column: 1 / -1; } }
+@media (max-width: 360px) { .page-head h1 { font-size: 28px; } }
