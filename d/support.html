@@ -39,7 +39,7 @@
     </div>
   </div>
   <div class="m-menu" id="m-menu" hidden>
-    <ul><li><a href="about.html">업체소개</a><div class="sub"><a href="about.html#hello">인사말</a><a href="about.html#info">사업자 정보</a><a href="about.html#map">오시는 길</a></div></li><li><a href="service.html">서비스안내</a><div class="sub"><a href="service.html#types">기종별 세척</a><a href="service.html#process">진행 순서</a><a href="service.html#cost">비용 기준</a></div></li><li><a href="cases.html">시공사례</a></li><li><a href="support.html" aria-current="page">고객센터</a></li><li><a href="contact.html">고객문의</a></li></ul>
+    <ul><li><a href="about.html">업체소개</a><div class="sub"><a href="about.html#hello">인사말</a><a href="about.html#info">사업자 정보</a><a href="about.html#map">오시는 길</a></div></li><li><a href="service.html">서비스안내</a><div class="sub"><a href="service.html#types">기종별 세척</a><a href="service.html#process">진행 순서</a><a href="service.html#cost">비용 기준</a></div></li><li><a href="cases.html">시공사례</a></li><li><a href="support.html" aria-current="page">고객센터</a><div class="sub"><a href="support.html#faq">자주 묻는 질문</a><a href="support.html#write">문의 글 쓰기</a></div></li><li><a href="contact.html">고객문의</a></li></ul>
     <a class="btn btn-fill" href="contact.html">견적 요청하기</a>
   </div>
 </header>
@@ -50,7 +50,8 @@
     <div class="wrap">
       <p class="kick">고객센터</p>
       <h1><span class="b">궁금한 점을</span> <span class="b">풀어 드립니다</span></h1>
-      <p class="lead"><span class="b">찾으시는 답이 없으면</span> <span class="b">010-5699-9063으로</span> <span class="b">전화 주세요.</span></p>
+      <p class="lead"><span class="b">찾으시는 답이 없으면</span> <span class="b">문의 글을 남기거나</span> <span class="b">전화 주세요.</span></p>
+      <p class="tabs"><a href="#faq">자주 묻는 질문</a><a href="#write">문의 글 쓰기</a></p>
     </div>
   </section>
   <section id="faq">
@@ -64,6 +65,28 @@
           <details name="faq"><summary><span><span class="b">정기적으로도</span> <span class="b">관리해 주시나요?</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p><span class="b">철마다 점검과 세척 일정을</span> <span class="b">잡아 드립니다.</span><br><span class="b">작동 상태와 냄새,</span> <span class="b">물 새는 원인도 같이 봅니다.</span></p></details>
           <details name="faq"><summary><span><span class="b">작업 후 같은 증상이</span> <span class="b">다시 생기면요?</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p><span class="b"><span class="ph">○개월</span> 안에 같은 증상이</span> <span class="b">다시 생기면 연락 주세요.</span><br>다시 봐 드립니다.</p></details>
       </div>
+    </div>
+  </section>
+
+  <!-- no database yet: the post goes out by text or mail. To store it, change only the sending line in site.js -->
+  <section id="write">
+    <div class="wrap faq">
+      <div><p class="kick">문의 글 쓰기</p><h2 class="up">궁금한 점을<br>글로 남겨 주세요</h2><p class="lead"><span class="b">읽고 남기신 번호로</span> <span class="b">연락드립니다.</span></p></div>
+        <form class="form" data-send="문의 글" novalidate>
+          <div class="field wide"><label for="w-title">제목</label><input id="w-title" name="title" maxlength="60" placeholder="예: 세척 주기가 궁금합니다" data-need="제목을 적어 주세요." required></div>
+          <div class="field"><label for="w-name">이름</label><input id="w-name" name="name" autocomplete="name" placeholder="홍길동" data-need="이름을 적어 주세요." required></div>
+          <div class="field"><label for="w-tel">연락처</label><input id="w-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+          <div class="field wide"><label for="w-msg">내용</label><textarea id="w-msg" name="msg" rows="7" maxlength="1000" placeholder="궁금한 점을 편하게 적어 주세요" data-need="내용을 적어 주세요." required></textarea></div>
+          <div class="form-foot">
+            <small>남기신 번호로 연락드립니다.</small>
+            <div class="send"><button class="btn btn-fill" type="submit" value="sms">문자로 보내기</button><button class="btn btn-fill" type="submit" value="mail">메일로 보내기</button></div>
+          </div>
+          <p class="status" role="status" aria-live="polite"></p>
+          <div class="done" hidden>
+            <span class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
+            <div><strong><span class="b"><span class="app">메일</span> 앱에서</span> <span class="b">보내기를 눌러 주세요</span></strong><p><span class="b">적어 주신 내용이 담긴</span> <span class="b"><span class="app">메일</span> 앱이 열립니다.</span><br><span class="b">열리지 않으면</span> <span class="b">010-5699-9063으로</span> <span class="b">전화 주세요.</span></p></div>
+          </div>
+        </form>
     </div>
   </section>
 

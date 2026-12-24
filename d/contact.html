@@ -39,7 +39,7 @@
     </div>
   </div>
   <div class="m-menu" id="m-menu" hidden>
-    <ul><li><a href="about.html">업체소개</a><div class="sub"><a href="about.html#hello">인사말</a><a href="about.html#info">사업자 정보</a><a href="about.html#map">오시는 길</a></div></li><li><a href="service.html">서비스안내</a><div class="sub"><a href="service.html#types">기종별 세척</a><a href="service.html#process">진행 순서</a><a href="service.html#cost">비용 기준</a></div></li><li><a href="cases.html">시공사례</a></li><li><a href="support.html">고객센터</a></li><li><a href="contact.html" aria-current="page">고객문의</a></li></ul>
+    <ul><li><a href="about.html">업체소개</a><div class="sub"><a href="about.html#hello">인사말</a><a href="about.html#info">사업자 정보</a><a href="about.html#map">오시는 길</a></div></li><li><a href="service.html">서비스안내</a><div class="sub"><a href="service.html#types">기종별 세척</a><a href="service.html#process">진행 순서</a><a href="service.html#cost">비용 기준</a></div></li><li><a href="cases.html">시공사례</a></li><li><a href="support.html">고객센터</a><div class="sub"><a href="support.html#faq">자주 묻는 질문</a><a href="support.html#write">문의 글 쓰기</a></div></li><li><a href="contact.html" aria-current="page">고객문의</a></li></ul>
     <a class="btn btn-fill" href="contact.html">견적 요청하기</a>
   </div>
 </header>
@@ -71,12 +71,12 @@
           </ul>
         </div>
 
-        <form class="form up" id="quote" novalidate>
+        <form class="form up" id="quote" data-send="견적 요청" novalidate>
           <h3>견적 요청서</h3>
-          <div class="field"><label for="f-org">기관, 업체명</label><input id="f-org" name="org" autocomplete="organization" placeholder="예: ○○초등학교" required></div>
-          <div class="field"><label for="f-name">담당자</label><input id="f-name" name="name" autocomplete="name" placeholder="홍길동" required></div>
+          <div class="field"><label for="f-org">기관, 업체명</label><input id="f-org" name="org" autocomplete="organization" placeholder="예: ○○초등학교" data-need="기관이나 업체 이름을 적어 주세요." required></div>
+          <div class="field"><label for="f-name">담당자</label><input id="f-name" name="name" autocomplete="name" placeholder="홍길동" data-need="담당자 성함을 적어 주세요." required></div>
           <div class="field"><label for="f-tel">연락처</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" aria-describedby="h-tel" required><span class="hint" id="h-tel">숫자만 적어도 됩니다</span></div>
-          <div class="field"><label for="f-area">현장 지역</label><input id="f-area" name="area" placeholder="예: 경남 김해시" required></div>
+          <div class="field"><label for="f-area">현장 지역</label><input id="f-area" name="area" placeholder="예: 경남 김해시" data-need="현장 지역을 적어 주세요.&#10;예: 경남 김해시" required></div>
           <div class="field"><label for="f-type">주요 기종</label>
             <select id="f-type" name="type"><option>천장형 (시스템)</option><option>스탠드</option><option>벽걸이</option><option>2in1 (스탠드+벽걸이)</option><option>여러 종류 섞여 있음</option><option>잘 모르겠어요</option></select></div>
           <div class="field"><label for="f-qty">대략 대수</label>

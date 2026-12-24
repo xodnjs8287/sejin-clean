@@ -130,34 +130,33 @@ document.querySelectorAll('h2.up').forEach((h) => {
   strip.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
 })();
 
-// quote form: type and count can arrive in the address (?type=&qty=) from the other pages
-(() => {
-const form = document.getElementById('quote'); if (!form) return;
+// forms: the quote request (type and count can arrive as ?type=&qty=) and the question post
+document.querySelectorAll('form[data-send]').forEach((form) => {
 const asked = new URLSearchParams(location.search);
 for (const k of ['type', 'qty']) {
-  const i = asked.has(k) ? [...form.elements[k].options].findIndex((o) => o.text.startsWith(asked.get(k))) : -1;
+  const i = form.elements[k] && asked.has(k) ? [...form.elements[k].options].findIndex((o) => o.text.startsWith(asked.get(k))) : -1;
   if (i >= 0) form.elements[k].selectedIndex = i;
 }
-const status = form.querySelector('.status');
+const status = form.querySelector('.status'), fields = [...form.elements].filter((el) => el.name);
+const flag = (el, msg) => { el.closest('.field').append(status); status.textContent = ''; void status.offsetWidth; status.textContent = msg; el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); el.focus(); };
 form.addEventListener('submit', (ev) => {
   ev.preventDefault();
-  const need = [['org', '기관이나 업체 이름을 적어 주세요.'], ['name', '담당자 성함을 적어 주세요.'], ['area', '현장 지역을 적어 주세요.\n예: 경남 김해시']];
-  const flag = (el, msg) => { el.closest('.field').append(status); status.textContent = ''; void status.offsetWidth; status.textContent = msg; el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); el.focus(); };
-  form.querySelectorAll('.bad').forEach((x) => x.classList.remove('bad'));
-  for (const [k, msg] of need) { const el = form.elements[k]; if (!el.value.trim()) { flag(el, msg); return; } }
-  const tel = form.elements.tel;
-  if (!/^[0-9\-\s]{9,}$/.test(tel.value.trim())) { flag(tel, '연락받을 번호를 다시 확인해 주세요.\n예: 010-1234-5678'); return; }
+  fields.forEach((el) => el.classList.remove('bad'));
+  for (const el of fields) {
+    if (el.dataset.need && !el.value.trim()) { flag(el, el.dataset.need); return; }
+    if (el.type === 'tel' && !/^[0-9\-\s]{9,}$/.test(el.value.trim())) { flag(el, '연락받을 번호를 다시 확인해 주세요.\n예: 010-1234-5678'); return; }
+  }
   status.textContent = '';
-  const v = (k) => (form.elements[k].value || '').trim();
-  const body = ['기관, 업체명: ' + v('org'), '담당자: ' + v('name'), '연락처: ' + v('tel'), '현장 지역: ' + v('area'), '주요 기종: ' + v('type'), '대략 대수: ' + v('qty'), '', v('msg')].join('\n');
+  const kind = '[' + form.dataset.send + ']';
+  const body = fields.map((el) => el.tagName === 'TEXTAREA' ? '\n' + el.value.trim() : el.labels[0].textContent + ': ' + el.value.trim()).join('\n');
   const sms = matchMedia('(pointer: coarse)').matches && !(ev.submitter && ev.submitter.value === 'mail'); // Enter on a computer means mail
   location.href = sms
-    ? 'sms:01056999063?&body=' + encodeURIComponent('[견적 요청]\n' + body)
-    : 'mailto:sejin11137@naver.com?subject=' + encodeURIComponent('[견적 요청] ' + v('org')) + '&body=' + encodeURIComponent(body);
+    ? 'sms:01056999063?&body=' + encodeURIComponent(kind + '\n' + body)
+    : 'mailto:sejin11137@naver.com?subject=' + encodeURIComponent(kind + ' ' + fields[0].value.trim()) + '&body=' + encodeURIComponent(body);
   const done = form.querySelector('.done');
   done.querySelectorAll('.app').forEach((x) => { x.textContent = sms ? '문자' : '메일'; });
   done.hidden = false; done.classList.remove('in'); void done.offsetWidth; done.classList.add('in');
 });
 
 form.addEventListener('input', (e) => { e.target.classList.remove('bad'); if (e.target.parentNode.contains(status)) status.textContent = ''; });
-})();
+});
