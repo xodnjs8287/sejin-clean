@@ -622,6 +622,11 @@ body, .btn { font-size: 18px; }
   .callbar .btn { font-size: 18px; }
 }
 @media (max-width: 359px) { .hero .actions svg { display: block; } .hero .call svg { width: 32px; height: 32px; } .svc-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* phrases stay whole, so lines only break where the sentence pauses */
+.b { display: inline-block; }
+.status { white-space: pre-line; }
+.svc .lead { max-width: none; }
 </style>
 </head>
 <body>
@@ -663,7 +668,7 @@ body, .btn { font-size: 18px; }
         <div>
           <p class="kick">냉난방기 분해 세척, 전국 출장</p>
           <h1>건물 전체 냉난방기,<br><span class="accent">속까지</span> 분해해서 닦습니다</h1>
-          <p class="lead">학교, 관공서, 병원, 빌딩, 상가처럼 시스템 에어컨이 많은 곳이라면 전국 어디든 찾아갑니다.</p>
+          <p class="lead">학교, 관공서, 병원, 빌딩, 상가처럼<br><span class="b">시스템 에어컨이 많은 곳이라면</span> <span class="b">전국 어디든 찾아갑니다.</span></p>
           <div class="actions">
             <a class="btn btn-fill call" href="tel:0516231113"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><small>전화 상담</small><b class="num">051-623-1113</b></span></a>
             <a class="btn btn-soft" href="sms:01056999063"><svg aria-hidden="true"><use href="#i-sms"/></svg>문자로 문의</a>
@@ -683,12 +688,12 @@ body, .btn { font-size: 18px; }
   <section id="service" class="svc">
     <div class="wrap">
       <p class="kick">서비스 안내</p>
-      <h2 class="up">어떤 기종이든 분해해서 닦습니다</h2>
-      <p class="lead">비용은 대수, 기종, 설치된 현장에 따라 달라집니다. 현장 사진이나 기기 목록을 보내 주시면 출장비까지 넣은 금액으로 알려 드립니다.</p>
+      <h2 class="up"><span class="b">어떤 기종이든</span> <span class="b">분해해서 닦습니다</span></h2>
+      <p class="lead"><span class="b">비용은 대수, 기종,</span> <span class="b">설치된 현장에 따라 달라집니다.</span><br><span class="b">현장 사진이나</span> <span class="b">기기 목록을 보내 주시면</span><br><span class="b">출장비까지 넣은 금액으로</span> <span class="b">알려 드립니다.</span></p>
       <ul class="svc-grid">
-        <li class="up"><a class="svc-card" href="#quote" data-type="천장형"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 28h56l-8 14H20Z"/><path d="M28 35h24"/><path d="M24 52c0 6-5 7-5 13M40 52v14M56 52c0 6 5 7 5 13" opacity=".45"/></svg><h3>천장형</h3><p>시스템 에어컨<br>1way, 2way, 4way, 원형</p><span>견적 받기</span></a></li>
+        <li class="up"><a class="svc-card" href="#quote" data-type="천장형"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 28h56l-8 14H20Z"/><path d="M28 35h24"/><path d="M24 52c0 6-5 7-5 13M40 52v14M56 52c0 6 5 7 5 13" opacity=".45"/></svg><h3>천장형</h3><p>시스템 에어컨<br><span class="b">1way, 2way,</span> <span class="b">4way, 원형</span></p><span>견적 받기</span></a></li>
         <li class="up"><a class="svc-card" href="#quote" data-type="스탠드"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="26" y="8" width="28" height="62" rx="5"/><circle cx="40" cy="24" r="7"/><path d="M34 42h12M34 49h12M34 56h12" opacity=".45"/></svg><h3>스탠드</h3><p>전면 패널, 필터,<br>송풍팬, 열교환기</p><span>견적 받기</span></a></li>
-        <li class="up"><a class="svc-card" href="#quote" data-type="벽걸이"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="18" width="64" height="26" rx="5"/><path d="M18 36h44"/><path d="M24 52c0 6-5 7-5 13M40 52v14M56 52c0 6 5 7 5 13" opacity=".45"/></svg><h3>벽걸이</h3><p>전면 패널부터<br>송풍팬까지 완전 분해</p><span>견적 받기</span></a></li>
+        <li class="up"><a class="svc-card" href="#quote" data-type="벽걸이"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="18" width="64" height="26" rx="5"/><path d="M18 36h44"/><path d="M24 52c0 6-5 7-5 13M40 52v14M56 52c0 6 5 7 5 13" opacity=".45"/></svg><h3>벽걸이</h3><p>전면 패널부터<br><span class="b">송풍팬까지</span> <span class="b">완전 분해</span></p><span>견적 받기</span></a></li>
         <li class="up"><a class="svc-card" href="#quote" data-type="2in1"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="20" width="22" height="50" rx="4"/><circle cx="19" cy="33" r="5"/><path d="M14 48h10M14 55h10" opacity=".45"/><rect x="38" y="14" width="36" height="18" rx="4"/><path d="M45 26h22"/><path d="M48 40v10M56 40v10M64 40v10" opacity=".45"/></svg><h3>2in1</h3><p>스탠드와 벽걸이<br>한 세트</p><span>견적 받기</span></a></li>
       </ul>
     </div>
@@ -696,7 +701,7 @@ body, .btn { font-size: 18px; }
 
   <section id="before-after" class="ba-sec">
     <div class="wrap">
-      <div class="center"><p class="kick">세척 전후</p><h2 class="up">같은 부품, 닦기 전과 후</h2><p class="lead">가운데 손잡이를 좌우로 움직여 비교해 보세요.</p></div>
+      <div class="center"><p class="kick">세척 전후</p><h2 class="up">같은 부품, 닦기 전과 후</h2><p class="lead"><span class="b">가운데 손잡이를</span> <span class="b">좌우로 움직여</span> <span class="b">비교해 보세요.</span></p></div>
     </div>
     <div class="ba-bleed"><div class="ba" id="ba">
         <div class="ba-side ba-before"><span class="ba-ph">곰팡이 낀 송풍팬</span></div>
@@ -713,22 +718,22 @@ body, .btn { font-size: 18px; }
       <div class="gal-nav"><button type="button" data-dir="-1" aria-label="이전 사례"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-dir="1" aria-label="다음 사례"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
     <div class="gal-strip" tabindex="0" role="region" aria-label="시공 사례 목록">
-        <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○구</span>, 학교</small><h3>천장형 4way <span class="ph">○○</span>대 분해 세척</h3></article>
-        <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○시</span>, 병원</small><h3>진료실, 대기실 <span class="ph">○○</span>대 세척</h3></article>
-        <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○동</span>, 상가</small><h3>식당 천장형, 스탠드 세척</h3></article>
-        <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○시</span>, 관공서</small><h3>사무실 천장형 <span class="ph">○○</span>대 세척</h3></article>
-        <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○구</span>, 빌딩</small><h3>층별 시스템 에어컨 <span class="ph">○○</span>대 세척</h3></article>
+        <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○구</span>, 학교</small><h3><span class="b">천장형 4way</span> <span class="b"><span class="ph">○○</span>대 분해 세척</span></h3></article>
+        <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○시</span>, 병원</small><h3><span class="b">진료실, 대기실</span> <span class="b"><span class="ph">○○</span>대 세척</span></h3></article>
+        <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○동</span>, 상가</small><h3><span class="b">식당 천장형,</span> <span class="b">스탠드 세척</span></h3></article>
+        <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○시</span>, 관공서</small><h3><span class="b">사무실 천장형</span> <span class="b"><span class="ph">○○</span>대 세척</span></h3></article>
+        <article class="card"><div class="thumb">현장 사진 자리</div><small><span class="ph">○○구</span>, 빌딩</small><h3><span class="b">층별 시스템 에어컨</span> <span class="b"><span class="ph">○○</span>대 세척</span></h3></article>
       </div>
   </section>
 
   <section id="process">
     <div class="wrap">
-      <div class="center"><p class="kick">진행 순서</p><h2 class="up">견적부터 보고까지 이렇게 진행합니다</h2></div>
+      <div class="center"><p class="kick">진행 순서</p><h2 class="up"><span class="b">견적부터 보고까지</span> <span class="b">이렇게 진행합니다</span></h2></div>
       <ol class="proc up">
-          <li><b class="num">1</b><h3>기종과 대수로 견적을 냅니다</h3><p>현장 사진이나 목록만 보내 주셔도 됩니다. 필요하면 직접 와서 봅니다.</p></li>
-          <li><b class="num">2</b><h3>운영에 지장 없는 날로 잡습니다</h3><p>방학, 휴무일, 영업 전후처럼 비는 시간에 맞춥니다.</p></li>
-          <li><b class="num">3</b><h3>한 대씩 분해해서 닦습니다</h3><p>패널, 필터, 송풍팬, 드레인판을 떼어내고 열교환기까지 세척한 뒤 말리고 살균합니다.</p></li>
-          <li><b class="num">4</b><h3>켜 보고, 사진으로 보고드립니다</h3><p>바람과 온도, 소리를 확인하고 기기마다 세척 전후 사진을 정리해 드립니다.</p></li>
+          <li><b class="num">1</b><h3>기종과 대수로 견적을 냅니다</h3><p><span class="b">현장 사진이나 목록만</span> <span class="b">보내 주셔도 됩니다.</span><br>필요하면 직접 와서 봅니다.</p></li>
+          <li><b class="num">2</b><h3>운영에 지장 없는 날로 잡습니다</h3><p>방학, 휴무일, 영업 전후처럼<br>비는 시간에 맞춥니다.</p></li>
+          <li><b class="num">3</b><h3>한 대씩 분해해서 닦습니다</h3><p><span class="b">패널, 필터, 송풍팬,</span> <span class="b">드레인판을 떼어내고</span><br><span class="b">열교환기까지 세척한 뒤</span> <span class="b">말리고 살균합니다.</span></p></li>
+          <li><b class="num">4</b><h3>켜 보고, 사진으로 보고드립니다</h3><p><span class="b">바람과 온도, 소리를</span> <span class="b">확인하고</span><br><span class="b">기기마다 세척 전후 사진을</span> <span class="b">정리해 드립니다.</span></p></li>
         </ol>
     </div>
   </section>
@@ -737,12 +742,12 @@ body, .btn { font-size: 18px; }
     <div class="wrap faq">
       <div><p class="kick">자주 묻는 질문</p><h2 class="up">시설 담당자분들이<br>자주 물어보시는 것</h2></div>
       <div class="faq-list">
-          <details name="faq" open><summary>냄새 난다고 민원이 계속 들어와요<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>필터보다 안쪽 송풍팬, 열교환기, 드레인판에 낀 곰팡이가 원인인 경우가 많습니다. 떼어내서 닦아야 냄새가 빠집니다.</p></details>
-          <details name="faq"><summary>운영 중에는 작업하기 어려운데요<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>수업, 진료, 영업 시간을 피해 일정을 맞춰 들어갑니다. 대수가 많으면 나눠서 합니다.</p></details>
-          <details name="faq"><summary>저희 지역까지도 와 주시나요?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>네. 전국 어디든 갑니다. 지역에 따라 붙는 출장비는 견적 때 같이 말씀드립니다.</p></details>
-          <details name="faq"><summary>기관에 제출할 견적서도 받을 수 있나요?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>기종과 수량별로 나눈 견적서를 기관, 업체 양식에 맞춰 드립니다.</p></details>
-          <details name="faq"><summary>정기적으로도 관리해 주시나요?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>철마다 점검과 세척 일정을 잡아 드립니다. 작동 상태와 냄새, 물 샘 원인도 같이 봅니다.</p></details>
-          <details name="faq"><summary>작업 후 같은 증상이 다시 생기면요?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p><span class="ph">○개월</span> 안에 같은 증상이 다시 생기면 연락 주세요. 다시 봐 드립니다.</p></details>
+          <details name="faq" open><summary><span><span class="b">냄새 난다고 민원이</span> <span class="b">계속 들어와요</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p><span class="b">필터보다 안쪽 송풍팬, 열교환기,</span> <span class="b">드레인판에 낀 곰팡이가</span> <span class="b">원인인 경우가 많습니다.</span><br><span class="b">떼어내서 닦아야</span> <span class="b">냄새가 빠집니다.</span></p></details>
+          <details name="faq"><summary><span><span class="b">운영 중에는</span> <span class="b">작업하기 어려운데요</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p><span class="b">수업, 진료, 영업 시간을 피해</span> <span class="b">일정을 맞춰 들어갑니다.</span><br>대수가 많으면 나눠서 합니다.</p></details>
+          <details name="faq"><summary><span><span class="b">저희 지역까지도</span> <span class="b">와 주시나요?</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>네. 전국 어디든 갑니다.<br><span class="b">지역에 따라 붙는 출장비는</span> <span class="b">견적 때 같이 말씀드립니다.</span></p></details>
+          <details name="faq"><summary><span><span class="b">기관에 제출할 견적서도</span> <span class="b">받을 수 있나요?</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p><span class="b">기종과 수량별로 나눈 견적서를</span> <span class="b">기관, 업체 양식에 맞춰 드립니다.</span></p></details>
+          <details name="faq"><summary><span><span class="b">정기적으로도</span> <span class="b">관리해 주시나요?</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p><span class="b">철마다 점검과 세척 일정을</span> <span class="b">잡아 드립니다.</span><br><span class="b">작동 상태와 냄새,</span> <span class="b">물 샘 원인도 같이 봅니다.</span></p></details>
+          <details name="faq"><summary><span><span class="b">작업 후 같은 증상이</span> <span class="b">다시 생기면요?</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p><span class="b"><span class="ph">○개월</span> 안에 같은 증상이</span> <span class="b">다시 생기면 연락 주세요.</span><br>다시 봐 드립니다.</p></details>
       </div>
     </div>
   </section>
@@ -786,7 +791,7 @@ body, .btn { font-size: 18px; }
           <p class="status" role="status" aria-live="polite"></p>
           <div class="done" hidden>
             <span class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
-            <div><strong>메일 앱에서 보내기를 눌러 주세요</strong><p>적어 주신 내용이 담긴 메일이 열립니다. 메일이 열리지 않으면 051-623-1113으로 전화 주세요.</p></div>
+            <div><strong><span class="b">메일 앱에서</span> <span class="b">보내기를 눌러 주세요</span></strong><p><span class="b">적어 주신 내용이 담긴</span> <span class="b">메일이 열립니다.</span><br><span class="b">메일이 열리지 않으면</span> <span class="b">051-623-1113으로</span> <span class="b">전화 주세요.</span></p></div>
           </div>
         </form>
       </div>
@@ -798,9 +803,9 @@ body, .btn { font-size: 18px; }
   <div class="wrap">
     <a class="wordmark" href="#top" aria-label="세진 clean 처음으로"><svg viewBox="0 0 260 104" aria-hidden="true"><use href="#logo"/></svg></a>
     <p>
-      냉난방기(에어컨) 종합세척, 유지보수 전문. 전국 출장<br>
-      대표 김창원, 부산광역시 동래구 석사로33번길 28<br>
-      전화 051-623-1113, 휴대폰 010-5699-9063, sejin11137@naver.com<br>
+      <span class="b">냉난방기(에어컨) 종합세척,</span> <span class="b">유지보수 전문.</span> <span class="b">전국 출장</span><br>
+      <span class="b">대표 김창원,</span> <span class="b">부산광역시 동래구</span> <span class="b">석사로33번길 28</span><br>
+      <span class="b">전화 051-623-1113,</span> <span class="b">휴대폰 010-5699-9063,</span> <span class="b">sejin11137@naver.com</span><br>
       사업자등록번호 <span class="slot">번호 입력</span>
     </p>
   </div>
@@ -969,12 +974,12 @@ body, .btn { font-size: 18px; }
   const status = form.querySelector('.status');
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
-    const need = [['org', '기관이나 업체 이름을 적어 주세요.'], ['name', '담당자 성함을 적어 주세요.'], ['area', '현장 지역을 적어 주세요. 예: 경남 김해시']];
+    const need = [['org', '기관이나 업체 이름을 적어 주세요.'], ['name', '담당자 성함을 적어 주세요.'], ['area', '현장 지역을 적어 주세요.\n예: 경남 김해시']];
     const flag = (el, msg) => { el.closest('.field').append(status); status.textContent = ''; void status.offsetWidth; status.textContent = msg; el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); el.focus(); };
     form.querySelectorAll('.bad').forEach((x) => x.classList.remove('bad'));
     for (const [k, msg] of need) { const el = form.elements[k]; if (!el.value.trim()) { flag(el, msg); return; } }
     const tel = form.elements.tel;
-    if (!/^[0-9\-\s]{9,}$/.test(tel.value.trim())) { flag(tel, '연락받을 번호를 다시 확인해 주세요. 예: 010-1234-5678'); return; }
+    if (!/^[0-9\-\s]{9,}$/.test(tel.value.trim())) { flag(tel, '연락받을 번호를 다시 확인해 주세요.\n예: 010-1234-5678'); return; }
     status.textContent = '';
     const v = (k) => (form.elements[k].value || '').trim();
     const body = ['기관, 업체명: ' + v('org'), '담당자: ' + v('name'), '연락처: ' + v('tel'), '현장 지역: ' + v('area'), '주요 기종: ' + v('type'), '대략 대수: ' + v('qty'), '', v('msg')].join('\n');
